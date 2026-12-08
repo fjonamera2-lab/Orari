@@ -9,20 +9,23 @@
 <meta property="og:site_name" content="Gjimnazi &quot;Said Najdeni&quot;">
 <meta property="og:title" content="ORARI MËSIMOR">
 <meta property="og:description" content="Gjimnazi &quot;Said Najdeni&quot; · Viti shkollor 2026–2027">
-<meta property="og:url" content="https://fjonamera2-lab.github.io/Orari/">
-<meta property="og:image" content="https://fjonamera2-lab.github.io/Orari/og-icon.png">
+<meta property="og:url" content="https://mendim-mera.github.io/ORARI-MESIMOR/">
+<meta property="og:image" content="https://mendim-mera.github.io/ORARI-MESIMOR/og-icon.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="250">
 <meta property="og:image:height" content="250">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0e14">
+<meta name="color-scheme" content="dark light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orari">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="tema.js"></script>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="orari-plus.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -61,6 +64,10 @@ h1{font-size:clamp(26px,6vw,40px);font-weight:800;letter-spacing:-.5px;margin-bo
 .card p{font-size:14px;color:var(--text-dim);line-height:1.55;flex:1}
 .go{font-size:14px;font-weight:600;margin-top:6px}
 .a .go{color:var(--gold)}.b .go{color:var(--teal)}
+.card .ct{flex:1;min-width:0}
+.card .ct p{font-size:13px;color:var(--text-dim);line-height:1.45;margin-top:5px;flex:none}
+.go{align-self:flex-start}
+.hdr .school{padding:0 44px}
 .install{display:none;width:100%;margin-top:16px;padding:14px 18px;border-radius:14px;border:1px solid var(--gold-glow);background:var(--gold-dim);color:var(--gold);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
 .install:hover{background:rgba(240,180,41,.2)}
 .install.show{display:block}
@@ -95,7 +102,9 @@ footer{text-align:center;margin-top:40px;color:var(--text-faint);font-size:10px;
   .cards{grid-template-columns:1fr;gap:10px}
   .card{flex-direction:row;align-items:center;gap:12px;padding:14px;border-radius:14px}
   .ico{width:42px;height:42px;font-size:20px;margin-bottom:0;flex-shrink:0;border-radius:11px}
-  .card h2{font-size:16px;flex:1}
+  .card h2{font-size:16px}
+  .card .ct p{font-size:12px;margin-top:2px}
+  .go{align-self:center}
   .go{font-size:13px;margin-top:0;white-space:nowrap}
   footer{margin-top:14px;font-size:9px}
   .install{margin-top:10px;padding:11px 14px;font-size:14px}
@@ -110,6 +119,7 @@ footer{text-align:center;margin-top:40px;color:var(--text-faint);font-size:10px;
 <link rel="preconnect" href="https://cdn.onesignal.com" crossorigin>
 <script src="cilesimet.js"></script>
 <script src="mbyllja.js"></script>
+<script src="orari-core.js"></script>
 <script src="njoftim.js" defer></script>
 </head>
 <body>
@@ -119,23 +129,25 @@ footer{text-align:center;margin-top:40px;color:var(--text-faint);font-size:10px;
     <div class="school">Gjimnazi &quot;Said Najdeni&quot; &middot; Peshkopi</div>
     <div class="badge"><span>&#9670; Viti Akademik <span data-viti>2026–2027</span> &#9670;</span></div>
     <h1>ORARI MËSIMOR</h1>
-    <p>Zgjidh orarin që të duhet.</p>
+    <p id="greet">Zgjidh orarin që të duhet.</p>
   </div>
+  <div id="shkolla" aria-live="polite"></div>
+  <div id="mine"></div>
   <div class="cards">
     <a class="card a" href="orari_dita.html">
       <div class="ico">&#128197;</div>
-      <h2>Orari i ditës</h2>
-      <div class="go">Hap orarin &rarr;</div>
+      <div class="ct"><h2>Orari i ditës</h2><p>Të gjitha klasat dhe mësuesit · E hënë – E premte</p></div>
+      <div class="go">Hap &rarr;</div>
     </a>
     <a class="card b" href="orari_kp.html">
       <div class="ico">&#128338;</div>
-      <h2>Orari i kohës së pjesshme</h2>
-      <div class="go">Hap orarin &rarr;</div>
+      <div class="ct"><h2>Orari i kohës së pjesshme</h2><p>Klasat e pasdites · Hën, Mër, Pre</p></div>
+      <div class="go">Hap &rarr;</div>
     </a>
     <a class="card c" data-grafiku href="grafiku_testimeve.html">
       <div class="ico">&#128221;</div>
-      <h2>Grafiku i testimeve</h2>
-      <div class="go">Hap grafikun &rarr;</div>
+      <div class="ct"><h2>Grafiku i testimeve</h2><p>Kur ke test: sipas klasës, mësuesit ose ditës</p></div>
+      <div class="go">Hap &rarr;</div>
     </a>
   </div>
   <button class="install" id="installBtn" type="button">&#128242; Instalo aplikacionin në telefon</button>
@@ -204,5 +216,7 @@ footer{text-align:center;margin-top:40px;color:var(--text-faint);font-size:10px;
   });
 })();
 </script>
+<script src="shkolla.js"></script>
+<script src="kryefaqja.js"></script>
 </body>
 </html>

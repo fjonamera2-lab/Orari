@@ -1,0 +1,176 @@
+/* ORARI · shtresa e përbashkët e pamjes (fonts lokale, tema e çelët, karta "Tani", detaje). */
+@font-face{font-family:'Outfit';src:url(fonts/outfit.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono.woff2) format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+
+/* ── Kontrast më i mirë për tekstin e zbehtë (dark) ── */
+:root:root{--text-faint:#8b88a3;--today-tint:rgba(240,180,41,.055);color-scheme:dark light;
+  --exact:#52d68a;--exact-bg:rgba(82,214,138,.09);--exact-border:rgba(82,214,138,.30);
+  --lang:#70b5ff;--lang-bg:rgba(112,181,255,.09);--lang-border:rgba(112,181,255,.30);
+  --social:#ff9066;--social-bg:rgba(255,144,102,.09);--social-border:rgba(255,144,102,.30);
+  --other:#c97eff;--other-bg:rgba(201,126,255,.09);--other-border:rgba(201,126,255,.30)}
+:root[data-theme="dark"]{color-scheme:dark}
+
+/* ── Tema e çelët ── */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f1ea;--surface:#ffffff;--surface2:#f1eee7;--surface3:#e6e2d7;
+  --border:rgba(30,28,50,.14);--border2:rgba(30,28,50,.08);
+  --gold:#a35f00;--gold-dim:rgba(214,140,10,.13);--gold-glow:rgba(190,120,5,.40);
+  --teal:#0a7d77;--teal-dim:rgba(10,125,119,.10);--teal-glow:rgba(10,125,119,.35);
+  --text:#1b1a26;--text-dim:#4f4d66;--text-faint:#6f6c86;
+  --exact:#17803f;--exact-bg:#e1f3e8;--exact-border:rgba(23,128,63,.42);
+  --lang:#1d5fb4;--lang-bg:#e3edfa;--lang-border:rgba(29,95,180,.40);
+  --social:#c2410c;--social-bg:#fde8dd;--social-border:rgba(194,65,12,.40);
+  --other:#7e22ce;--other-bg:#efe4fa;--other-border:rgba(126,34,206,.38);
+  --violet:#6a4bd6;--violet-dim:rgba(106,75,214,.10);--violet-glow:rgba(106,75,214,.40);
+  --today-tint:rgba(163,95,0,.07);
+}
+:root[data-theme="light"] body::before{opacity:.5}
+:root[data-theme="light"] td{border-bottom-color:rgba(30,28,50,.14)!important;border-right-color:rgba(30,28,50,.14)!important}
+:root[data-theme="light"] .slot-row{border-bottom-color:rgba(30,28,50,.14)!important}
+:root[data-theme="light"] .slot-time.two .sp+.sp{border-top-color:rgba(30,28,50,.18)}
+:root[data-theme="light"] .back-link{background:var(--gold-dim);border-color:var(--gold-glow);color:var(--gold)}
+:root[data-theme="light"] .cls-panel,:root[data-theme="light"] .teacher-dropdown{box-shadow:0 10px 30px rgba(30,28,50,.18)}
+:root[data-theme="light"] .nj button,:root[data-theme="light"] .njb button,:root[data-theme="light"] .ios-close,
+:root[data-theme="light"] .ios-warn button,:root[data-theme="light"] .hint a.chrome,:root[data-theme="light"] .ios-n{background:#f0b429;color:#1a1300}
+:root[data-theme="light"] .lock-err{color:#b91c1c}
+:root[data-theme="light"] .cc-msg.bad{color:#b91c1c}:root[data-theme="light"] .cc-msg.ok{color:#15803d}
+:root[data-theme="light"] .pdf,:root[data-theme="light"] .xb{color:var(--gold)}
+:root[data-theme="light"] .chip.on,:root[data-theme="light"] .tn.on,:root[data-theme="light"] .dbtn.on{color:#fff}
+:root[data-theme="light"] .dbtn.on small{color:#efeaff}
+
+/* ── Butoni i temës ── */
+.tema-btn{width:40px;height:40px;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);cursor:pointer;transition:transform .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.tema-btn:hover{background:var(--surface2)}.tema-btn:active{transform:scale(.92)}
+.hdr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* ── Prekje të mëdha (min. 44px) dhe input pa zmadhim automatik në iPhone ── */
+.day-nav-btn{min-height:44px}
+.mode-btn{min-height:40px}
+.dl-actions button{min-height:44px}
+.cls-item{min-height:44px}
+.cls-btn{min-height:46px}
+@media(max-width:640px){
+  .search-wrap input,.sel-wrap select,.cls-search,.lock-row input{font-size:16px!important}
+}
+@media(max-width:420px){.brand-icon{display:none!important}}
+
+/* ── Tipografi: emrat e mësuesve pa shkronja monospace ── */
+.cell-info,.slot-info{font-family:'Outfit',sans-serif!important;font-weight:500;letter-spacing:.1px}
+.slot-t{font-size:10px!important}
+
+/* ── Ikonat e lëndëve, etiketa 2-orëshe ── */
+.ic{display:inline-block;margin-right:7px;font-size:.95em;filter:saturate(.95)}
+.cell-subj .ic{margin-right:5px}
+.dbl-tag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.3px;vertical-align:middle;background:rgba(255,255,255,.08);color:var(--text-dim);border:1px solid var(--border)}
+:root[data-theme="light"] .dbl-tag{background:rgba(30,28,50,.05)}
+
+/* ── Karta "Tani / Më pas" ── */
+.nowcard-wrap:empty{display:none}
+.nowcard-wrap{margin:0 0 14px}
+.nc{--ac:var(--gold);position:relative;overflow:hidden;border-radius:18px;padding:14px 16px 12px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--surface)) 0%,var(--surface) 62%);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);box-shadow:0 8px 30px color-mix(in srgb,var(--ac) 12%,transparent)}
+.nc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.nc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.nc-pill{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac)}
+.nc-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex-shrink:0}
+.nc-live .nc-dot{animation:ncPulse 1.8s ease-out infinite}
+.nc-left{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap}
+.nc-main{display:flex;align-items:center;gap:12px}
+.nc-ic{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid color-mix(in srgb,var(--ac) 32%,transparent)}
+.nc-tx{display:flex;flex-direction:column;min-width:0;gap:1px}
+.nc-subj{font-size:21px;font-weight:800;letter-spacing:-.2px;line-height:1.15;color:var(--text)}
+.nc-live .nc-subj,.nc-before .nc-subj{color:var(--ac)}
+.nc-info{font-size:14px;font-weight:500;color:var(--text-dim)}
+.nc-bar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--ac) 18%,transparent);margin:12px 0 2px;overflow:hidden}
+.nc-bar i{display:block;height:100%;border-radius:9px;background:var(--ac);transition:width .6s ease}
+.nc-next{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--border);font-size:14px;color:var(--text)}
+.nc-next b{font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-faint)}
+.nc-nt{font-weight:800;color:var(--gold)}
+.nc-ns{font-weight:600}
+.nc-ni{font-size:13px;color:var(--text-dim)}
+@keyframes ncPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}80%,100%{box-shadow:0 0 0 9px transparent}}
+@media(max-width:640px){
+  .nowcard-wrap{margin-bottom:10px}
+  .nc{padding:12px 13px 10px 17px;border-radius:16px}
+  .nc-ic{flex-basis:40px;height:40px;font-size:21px;border-radius:12px}
+  .nc-subj{font-size:19px}
+}
+
+/* ── Orari në telefon ── */
+.day-nav-btn{position:relative}
+.day-nav-btn.is-today::after{content:'';position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.swipe-hint{display:none;text-align:center;font-size:12px;color:var(--text-faint);margin:-2px 0 8px}
+@media(pointer:coarse) and (max-width:640px){.swipe-hint.show{display:block}}
+.day-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:14px}
+.day-sum b{font-weight:700}
+.day-sum .tag{font-style:normal;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-glow)}
+.day-sum .sum-r{font-size:12px;color:var(--text-dim);white-space:nowrap}
+.brk-line{display:flex;align-items:center;gap:10px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--text-faint);background:var(--surface);letter-spacing:.3px}
+.brk-line::before,.brk-line::after{content:'';flex:1;height:1px;background:var(--border)}
+.slot-row.is-free .slot-cell,.slot-row.is-off .slot-cell{opacity:1}
+.slot-row.is-free .slot-subj,.slot-row.is-off .slot-subj{font-size:13px!important;font-weight:500!important;color:var(--text-faint)!important;font-style:italic}
+.slot-row.is-off{min-height:30px;opacity:.55}
+.slot-row.is-past .slot-cell{opacity:.58}
+.slot-row.is-now{position:relative}
+.slot-row.is-now::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border:2px solid var(--gold);border-radius:4px;animation:nowRing 2.6s ease-in-out infinite}
+.slot-row.is-now .slot-time{background:var(--gold-dim)}
+.slot-row.is-now .slot-t{color:var(--gold)}
+@keyframes nowRing{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 14px 0 var(--gold-glow)}}
+.day-panel.active .slot-row{animation:rowIn .38s ease both;animation-delay:calc(var(--i,0)*45ms)}
+.day-panel.sl-l.active{animation:slideL .28s ease both}
+.day-panel.sl-r.active{animation:slideR .28s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:.2;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:.2;transform:translateX(-28px)}to{opacity:1;transform:none}}
+
+/* ── Tabela në kompjuter: dita e sotme dhe ora aktuale ── */
+thead th.is-today{color:var(--gold)!important;box-shadow:inset 0 -3px 0 var(--gold)}
+td.col-today{box-shadow:inset 0 0 0 9999px var(--today-tint)}
+td.now-cell{outline:2px solid var(--gold);outline-offset:-2px}
+td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
+
+/* ── Zgjedhësi i klasës me kërkim ── */
+.cls-search{width:100%;margin:0 0 8px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;outline:none}
+.cls-search:focus{border-color:var(--gold-glow);box-shadow:0 0 0 3px var(--gold-dim)}
+.cls-none{display:none;padding:10px 4px;font-size:13px;color:var(--text-faint);text-align:center}
+.cls-recent:empty{display:none}
+.cls-recent{margin-bottom:4px}
+
+/* ── Ylli "Orari im" ── */
+.pin-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.pin-btn .st{font-size:17px;line-height:1}
+.pin-btn[aria-pressed="true"]{background:var(--gold-dim);border-color:var(--gold-glow);color:var(--gold)}
+.pin-btn:active{transform:scale(.95)}
+@media(max-width:640px){.pin-btn{padding:0;width:40px;justify-content:center}.pin-btn .lb{display:none}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:200;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:14px;background:var(--text);color:var(--bg);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── Faqja kryesore: përshëndetje dhe "Orari im" ── */
+.mine{display:block;margin:0 0 16px;padding:14px;border-radius:22px;background:var(--surface);border:1px solid var(--gold-glow);text-decoration:none;color:inherit;box-shadow:0 12px 40px var(--gold-dim);transition:transform .2s,box-shadow .2s;animation:fadeUp .5s ease both}
+.mine:hover,.mine:focus-visible{transform:translateY(-3px);outline:none;box-shadow:0 16px 48px var(--gold-glow)}
+.mine-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mine-badge{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;background:var(--gold-dim);border:1px solid var(--gold-glow);color:var(--gold)}
+.mine-t{flex:1;min-width:0;font-size:17px;font-weight:800;line-height:1.2}
+.mine-t small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine-go{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+.mine .nc{box-shadow:none}
+.mine-note{margin-top:10px;font-size:12px;color:var(--gold);text-align:center}
+.hdr{position:relative}
+.hdr .tema-btn{position:absolute;right:0;top:0}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+:root[data-theme="light"] .card.c .go,:root[data-theme="light"] .c .go{color:var(--violet)}
+:root[data-theme="light"] .card.c .ico,:root[data-theme="light"] .c .ico{background:var(--violet-dim);border-color:var(--violet-glow)}
+
+/* ── Faqja kryesore: njoftime për gjithë shkollën ── */
+#shkolla:empty{display:none}
+#shkolla{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.sh{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--gold-dim);border:1px solid var(--gold-glow);color:var(--text);animation:fadeUp .4s ease both}
+.sh-ic{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--surface);border:1px solid var(--gold-glow)}
+.sh-tx{min-width:0;font-size:15px;font-weight:700;line-height:1.3}
+.sh-tx small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--text-dim)}
+.sh.wk{background:var(--teal-dim);border-color:var(--teal-glow)}.sh.wk .sh-ic{border-color:var(--teal-glow)}
+.sh.info{background:var(--surface);border-color:var(--border)}
+.mine-slim .mine-hd{margin-bottom:0}

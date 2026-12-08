@@ -5,128 +5,381 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grafiku i testimeve</title>
 <meta name="theme-color" content="#0c0e14">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="tema.js"></script>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="orari-plus.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0c0e14;--surface:#141720;--surface2:#1c1f2d;--border:rgba(255,255,255,.09);--gold:#f0b429;--gold-dim:rgba(240,180,41,.13);--gold-glow:rgba(240,180,41,.28);--violet:#b69cff;--violet-dim:rgba(182,156,255,.12);--violet-glow:rgba(182,156,255,.32);--text:#eceaf4;--text-dim:#9b98aa;--text-faint:#5a5870}
 body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.page{max-width:720px;margin:0 auto;padding:18px 14px 40px}
-.back{display:inline-block;color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:600;padding:6px 0}
-.hdr{text-align:center;margin:6px 0 16px}
-.hdr h1{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.4px}
-.hdr p{color:var(--text-dim);font-size:14px;margin-top:4px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{flex:1;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.page{max-width:640px;margin:0 auto;padding:14px 12px 36px}
+.back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:9px 16px;border-radius:10px;background:rgba(240,180,41,0.13);border:1px solid rgba(240,180,41,0.28);color:#f0b429;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;text-decoration:none;transition:background .15s}
+.back-link:hover{background:rgba(240,180,41,0.25)}
+.hdr{text-align:center;margin:4px 0 12px}
+.hdr h1{font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:-.4px}
+.hdr p{color:var(--text-dim);font-size:13px;margin-top:2px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .tab.on{border-color:var(--violet-glow);background:var(--violet-dim);color:var(--violet)}
-.lbl{font-size:12px;color:var(--text-dim);margin:2px 0 8px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
-.chips{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:16px}
-.chip{padding:9px 0;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pick{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--violet-glow);background:var(--surface);color:var(--text);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.pick span{color:var(--violet)}.pick i{font-style:normal;color:var(--text-dim);font-size:13px}
+.panel{display:none;margin:-4px 0 10px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.panel.open{display:block}
+.grp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.grp:last-child{margin:0}
+.chip{flex:0 0 calc(12.5% - 6px);min-width:56px;padding:9px 0;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--violet);border-color:var(--violet);color:#150f2a}
-.row{display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:10px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
-.row.next{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 8px 30px rgba(182,156,255,.14)}
-.row.past{opacity:.45}
-.dt{flex:0 0 66px;text-align:center;line-height:1.1}
-.dt b{display:block;font-size:26px;font-weight:800;color:var(--gold)}
-.dt span{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px}
-.mid{flex:1;min-width:0}
-.mid h3{font-size:19px;font-weight:700;line-height:1.2}
-.mid p{font-size:13px;color:var(--text-dim);margin-top:3px}
-.tag{flex:0 0 auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--violet-dim);border:1px solid var(--violet-glow);color:var(--violet);white-space:nowrap}
-.empty{padding:22px;text-align:center;color:var(--text-dim);background:var(--surface);border:1px dashed var(--border);border-radius:16px}
-.dsel{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
-.dbtn{flex:0 0 auto;min-width:64px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;cursor:pointer;line-height:1.2}
-.dbtn b{display:block;font-size:20px}.dbtn small{font-size:11px;color:var(--text-dim)}
+.tsel{width:100%;padding:12px;border-radius:12px;border:1px solid var(--violet-glow);background:var(--surface);color:var(--text);font-family:inherit;font-size:16px;font-weight:600;margin-bottom:10px}
+.bar{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.cnt{flex:1;font-size:13px;color:var(--text-dim)}
+.xb{padding:8px 12px;border-radius:10px;border:1px solid var(--gold-glow);background:var(--gold-dim);color:var(--gold);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.xb[hidden]{display:none}.xb:disabled{opacity:.5}
+.it{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:5px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:15px}
+.it.next{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.it.past{opacity:.45}
+.it .d{flex:0 0 78px;color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap}
+.it .s{flex:1;min-width:0;font-weight:600;line-height:1.2}
+.it .s small{display:block;font-weight:600;font-size:11px;color:var(--violet);margin-top:1px}
+.it .h{color:var(--text-dim);font-size:13px;white-space:nowrap}
+.empty{padding:18px;text-align:center;color:var(--text-dim);background:var(--surface);border:1px dashed var(--border);border-radius:14px}
+.dsel{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.dbtn{flex:0 0 auto;min-width:56px;padding:7px 9px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;cursor:pointer;line-height:1.15}
+.dbtn b{display:block;font-size:18px}.dbtn small{font-size:11px;color:var(--text-dim)}
 .dbtn.on{background:var(--violet);border-color:var(--violet);color:#150f2a}.dbtn.on small{color:#150f2a}
-.cl{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:15px}
-.cl:last-child{border:0}.cl b{color:var(--violet)}.cl span{text-align:right}.cl small{color:var(--text-dim)}
-.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.tsel{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--violet-glow);background:var(--surface);color:var(--text);font-family:inherit;font-size:16px;margin-bottom:10px}
-.cnt{font-size:13px;color:var(--text-dim);margin:0 2px 12px}
-.pdf{display:block;margin-top:18px;padding:13px;text-align:center;border-radius:14px;border:1px solid var(--gold-glow);background:var(--gold-dim);color:var(--gold);font-weight:700;font-size:15px;text-decoration:none}
-.note{margin-top:10px;text-align:center;font-size:12px;color:var(--text-faint)}
-@media(max-width:480px){.chips{grid-template-columns:repeat(6,1fr)}}
+.pdf{display:block;margin-top:14px;padding:12px;text-align:center;border-radius:14px;border:1px solid var(--gold-glow);background:var(--gold-dim);color:var(--gold);font-weight:700;font-size:14px;text-decoration:none}
+button.pdf{width:100%;font-family:inherit;cursor:pointer}button.pdf:disabled{opacity:.5;cursor:wait}
+.tq{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--violet-glow);background:var(--surface2);color:var(--text);font-family:inherit;font-size:16px;margin-bottom:8px;outline:none}
+.tnames{max-height:46vh;overflow-y:auto}
+.tn{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:5px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.tn.on{background:var(--violet);border-color:var(--violet);color:#150f2a}
+.tnone{padding:12px;text-align:center;color:var(--text-dim);font-size:14px}
+.note{margin-top:8px;text-align:center;font-size:11px;color:var(--text-faint)}
 </style>
 <script src="cilesimet.js"></script>
 <script src="mbyllja.js"></script>
+<script>
+function fitText(c,text,maxW,size,weight,F){
+  c.font=weight+' '+size+'px '+F;
+  while(c.measureText(text).width>maxW&&size>8){size-=1;c.font=weight+' '+size+'px '+F;}
+  return size;
+}
+function draw(c,m){
+  const W=4200,H=2970,M=80,F="'Times New Roman',Times,'Liberation Serif',serif";
+  const n=m.classes.length;
+  c.textBaseline='middle';if(c.setLineDash)c.setLineDash([]);
+  c.fillStyle='#ffffff';c.fillRect(0,0,W,H);
+  c.fillStyle='#000000';c.textAlign='center';
+  let ts=fitText(c,m.title,W-2*M,100,'bold',F);c.font='bold '+ts+'px '+F;c.fillText(m.title,W/2,M+50);
+  const top=M+130,HD=96,weekW=84,dayW=250,perW=80;
+  const R=Math.max(m.total,1),rowH=Math.min((H-M-20-top-HD)/R,120);
+  const gx=M+weekW+dayW+perW,colW=(W-M-gx)/n;
+  const gridTop=top+HD,gh=R*rowH,gridBot=gridTop+gh,xr=W-M;
+  const ctext=(t,cx,cy,maxW,size,wt,col)=>{const s=fitText(c,t,maxW,size,wt,F);c.font=wt+' '+s+'px '+F;c.fillStyle=col||'#000000';c.textAlign='center';c.fillText(t,cx,cy);return s;};
+  // koka
+  c.fillStyle='#d9d9d9';c.fillRect(M,top,xr-M,HD);
+  ctext('Java',M+weekW/2,top+HD/2,weekW-10,38,'bold');
+  ctext('Data',M+weekW+dayW/2,top+HD/2,dayW-20,46,'bold');
+  ctext('Ora',M+weekW+dayW+perW/2,top+HD/2,perW-8,40,'bold');
+  m.classes.forEach((cn,i)=>ctext(cn,gx+i*colW+colW/2,top+HD/2,colW-12,54,'bold'));
+  // shirita alternative për ditët (dita çift = e bardhë, dita tek = gri e çelët)
+  m.dayInfo.forEach((o,i)=>{if(i%2){c.fillStyle='#ececec';c.fillRect(M+weekW,gridTop+o.r0*rowH,xr-M-weekW,o.rows*rowH);}});
+  // qelizat e testeve
+  m.classes.forEach((cn,ci)=>{
+    const x=gx+ci*colW;
+    for(let r=0;r<m.total;r++){
+      const g=m.grid[cn][r];if(!g)continue;
+      const y=gridTop+r*rowH,h=rowH*g.len;
+      c.fillStyle='#cfcfcf';c.fillRect(x,y,colW,h);
+      const sz=Math.min(46,h*(g.len>1?0.4:0.62));
+      ctext(g.text,x+colW/2,y+h/2,colW-12,sz,'bold');
+    }
+  });
+  // ora
+  for(let r=0;r<m.total;r++){ctext(String(m.rowInfo[r].p),M+weekW+dayW+perW/2,gridTop+r*rowH+rowH/2,perW-10,Math.min(44,rowH*.62),'bold');}
+  // etiketat e diteve
+  m.dayInfo.forEach(o=>{
+    const y=gridTop+o.r0*rowH,bh=o.rows*rowH,cx=M+weekW+dayW/2;
+    let s=Math.min(40,bh/3.3);
+    s=Math.min(fitText(c,o.l1,dayW-24,s,'bold',F),fitText(c,o.l2,dayW-24,s,'bold',F));
+    c.font='bold '+s+'px '+F;c.fillStyle='#000000';c.textAlign='center';
+    c.fillText(o.l1,cx,y+bh/2-s*.62);c.fillText(o.l2,cx,y+bh/2+s*.62);
+  });
+  // etiketat e javeve (vertikale)
+  m.weeks.forEach(w=>{
+    const y=gridTop+w.r0*rowH,bh=w.rows*rowH;
+    c.save();c.translate(M+weekW/2,y+bh/2);c.rotate(-Math.PI/2);
+    const s=fitText(c,w.label,bh-24,44,'bold',F);c.font='bold '+s+'px '+F;c.fillStyle='#000000';c.textAlign='center';c.fillText(w.label,0,0);
+    c.restore();
+  });
+  // vijat
+  const dayStart={},weekStart={};
+  m.dayInfo.forEach(o=>{dayStart[o.r0]=1;});m.weeks.forEach(w=>{weekStart[w.r0]=1;});
+  const line=(x1,y1,x2,y2,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();};
+  // 1) ndarjet e orëve brenda ditës (të holla por të qarta; nuk kalojnë mes orëve të bashkuara 2-orëshe)
+  for(let r=0;r<=R;r++){
+    if(r===0||r===R||weekStart[r]||dayStart[r])continue;
+    const y=gridTop+r*rowH;
+    line(M+weekW+dayW,y,gx,y,'#333333',3.5);
+    m.classes.forEach((cn,ci)=>{if(!m.cont[cn][r]){const x0=gx+ci*colW;line(x0,y,x0+colW,y,'#333333',3.5);}});
+  }
+  // 2) vijat vertikale
+  [M+weekW,M+weekW+dayW].forEach(x=>line(x,top,x,gridBot,'#000000',5));
+  m.classes.forEach((cn,i)=>{
+    if(i===0)return;
+    const g=cn.split('-')[0]!==m.classes[i-1].split('-')[0];
+    line(gx+i*colW,top,gx+i*colW,gridBot,'#000000',g?9:3);
+  });
+  [M,gx,xr].forEach(x=>line(x,top,x,gridBot,'#000000',9));
+  // 3) ndarjet e ditëve (të trasha) dhe të javëve (më të trasha), vizatohen të fundit që të dalin qartë
+  for(let r=0;r<=R;r++){
+    const y=gridTop+r*rowH;
+    if(r===0||r===R||weekStart[r])line(M,y,xr,y,'#000000',16);
+    else if(dayStart[r])line(M+weekW,y,xr,y,'#000000',10);
+  }
+  line(M,top,xr,top,'#000000',12);
+}
+class PdfCtx{
+  constructor(W,H,PW,PH){this.W=W;this.H=H;this.k=PW/W;this.PW=PW;this.PH=PH;this.real=document.createElement('canvas').getContext('2d');this.out=[];this.path=[];this.stack=[];this.tx=0;this.ty=0;this.rot=0;this._font='';this.fillStyle='#000000';this.strokeStyle='#000000';this.lineWidth=1;this.textAlign='left';this.textBaseline='middle';}
+  set font(v){this._font=v;this.real.font=v;}
+  get font(){return this._font;}
+  measureText(s){return this.real.measureText(s);}
+  _col(h){const m=/^#([0-9a-f]{6})$/i.exec(h)||[0,'000000'];const v=parseInt(m[1],16);return [(v>>16&255)/255,(v>>8&255)/255,(v&255)/255].map(x=>x.toFixed(3)).join(' ');}
+  _n(v){return (+v).toFixed(2);}
+  _X(x){return this._n(x*this.k);}
+  _Y(y){return this._n((this.H-y)*this.k);}
+  fillRect(x,y,w,h){this.out.push(this._col(this.fillStyle)+' rg '+this._X(x)+' '+this._Y(y+h)+' '+this._n(w*this.k)+' '+this._n(h*this.k)+' re f');}
+  strokeRect(x,y,w,h){this.out.push(this._col(this.strokeStyle)+' RG '+this._n(this.lineWidth*this.k)+' w '+this._X(x)+' '+this._Y(y+h)+' '+this._n(w*this.k)+' '+this._n(h*this.k)+' re S');}
+  beginPath(){this.path=[];}
+  moveTo(x,y){this.path.push(this._X(x)+' '+this._Y(y)+' m');}
+  lineTo(x,y){this.path.push(this._X(x)+' '+this._Y(y)+' l');}
+  setLineDash(a){this.dash=(a||[]).map(v=>this._n(v*this.k));}
+  stroke(){if(!this.path.length)return;const d=this.dash&&this.dash.length?'['+this.dash.join(' ')+'] 0 d ':'[] 0 d ';this.out.push(this._col(this.strokeStyle)+' RG '+this._n(this.lineWidth*this.k)+' w '+d+this.path.join(' ')+' S');}
+  save(){this.stack.push([this.tx,this.ty,this.rot]);}
+  restore(){const s=this.stack.pop();if(s){this.tx=s[0];this.ty=s[1];this.rot=s[2];}}
+  translate(x,y){const c=Math.cos(this.rot),s=Math.sin(this.rot);this.tx+=x*c-y*s;this.ty+=x*s+y*c;}
+  rotate(a){this.rot+=a;}
+  _enc(s){const m={8211:0x96,8212:0x97,8216:0x91,8217:0x92,8220:0x93,8221:0x94,8226:0x95};let o='';for(const ch of String(s)){let cp=ch.codePointAt(0);if(m[cp])cp=m[cp];else if(cp>255)cp=63;const c=String.fromCharCode(cp);o+=(c==='('||c===')'||c==='\\')?'\\'+c:c;}return o;}
+  fillText(txt,x,y){
+    const sz=parseFloat((/([\d.]+)px/.exec(this._font)||[0,20])[1]);
+    const w=this.real.measureText(txt).width;
+    const ox=this.textAlign==='center'?-w/2:this.textAlign==='right'?-w:0,oy=sz*0.34;
+    const lx=x+ox,ly=y+oy,c=Math.cos(this.rot),s=Math.sin(this.rot);
+    const gx=this.tx+lx*c-ly*s,gy=this.ty+lx*s+ly*c;
+    this.out.push('BT '+this._col(this.fillStyle)+' rg /F1 '+this._n(sz*this.k)+' Tf '+[c,-s,s,c].map(v=>v.toFixed(4)).join(' ')+' '+this._X(gx)+' '+this._Y(gy)+' Tm ('+this._enc(txt)+') Tj ET');
+  }
+  toPdf(){
+    const content=this.out.join('\n'),parts=[],offs=[];let len=0;
+    const add=s=>{parts.push(s);len+=s.length;};
+    add('%PDF-1.4\n');
+    const obj=(i,b)=>{offs[i]=len;add(i+' 0 obj\n'+b+'\nendobj\n');};
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+this.PW+' '+this.PH+'] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>');
+    obj(4,'<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+    obj(5,'<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>');
+    const xr=len;let x='xref\n0 6\n0000000000 65535 f \n';
+    for(let i=1;i<6;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+    add(x+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+    const all=parts.join(''),out=new Uint8Array(all.length);
+    for(let i=0;i<all.length;i++)out[i]=all.charCodeAt(i)&255;
+    return out;
+  }
+}
+</script>
 </head>
 <body>
 <div class="page">
-  <a class="back" href="index.html">&larr; Kryefaqja</a>
-  <div class="hdr"><h1>&#128221; Grafiku i testimeve</h1><p>Periudha e parë &middot; 2&ndash;15 dhjetor 2026</p></div>
-  <div class="tabs"><button class="tab on" id="t1" type="button">Klasa ime</button><button class="tab" id="t3" type="button">Mësuesi</button><button class="tab" id="t2" type="button">Sipas ditës</button></div>
-  <div id="v1"><div class="lbl">Zgjidh klasën</div><div class="chips" id="chips"></div><div id="list"></div></div>
-  <div id="v3" style="display:none"><div class="lbl">Zgjidh mësuesin</div><select class="tsel" id="tsel"></select><div class="cnt" id="tcnt"></div><div id="tlist"></div></div>
-  <div id="v2" style="display:none"><div class="lbl">Zgjidh ditën</div><div class="dsel" id="dsel"></div><div class="box" id="dlist"></div></div>
-  <a class="pdf" href="grafiku_testimeve.pdf" target="_blank" rel="noopener">&#128196; Hap grafikun e plotë (PDF)</a>
+  <a class="back-link" href="index.html">&larr; Kthehu te zgjedhja e orarit</a>
+  <div class="hdr"><h1>&#128221; Grafiku i testimeve</h1><p>Periudha e parë · 2–15 dhjetor 2026</p></div>
+  <div class="tabs"><button class="tab on" id="t1" type="button">Klasa</button><button class="tab" id="t3" type="button">Mësuesi</button><button class="tab" id="t2" type="button">Sipas ditës</button></div>
+
+  <div id="v1">
+    <button class="pick" id="cbtn" type="button"></button>
+    <div class="panel" id="cpanel"></div>
+    <div class="bar"><div class="cnt" id="ccnt"></div><button class="xb" id="cjpg" type="button">&#128247; JPEG</button><button class="xb" id="cshr" type="button" hidden>&#128228; Ndaj</button></div>
+    <div id="list"></div>
+  </div>
+
+  <div id="v3" style="display:none">
+    <button class="pick" id="tbtn" type="button"></button>
+    <div class="panel" id="tpanel"><input class="tq" id="tq" type="search" placeholder="Kërko mësuesin me emër ose mbiemër…" autocomplete="off"><div class="tnames" id="tnames"></div></div>
+    <div class="bar"><div class="cnt" id="tcnt"></div><button class="xb" id="tjpg" type="button">&#128247; JPEG</button><button class="xb" id="tshr" type="button" hidden>&#128228; Ndaj</button></div>
+    <div id="tlist"></div>
+  </div>
+
+  <div id="v2" style="display:none">
+    <div class="dsel" id="dsel"></div>
+    <div class="bar"><div class="cnt" id="dcnt"></div><button class="xb" id="djpg" type="button">&#128247; JPEG</button><button class="xb" id="dshr" type="button" hidden>&#128228; Ndaj</button></div>
+    <div id="dlist"></div>
+  </div>
+
+  <button class="pdf" id="pdfbtn" type="button">&#128196; Shkarko grafikun e plotë (PDF)</button>
   <div class="note">Ora tregon rreshtat e grafikut të testimeve. Mund të ndryshojë; kontrollo njoftimet e shkollës.</div>
 </div>
 <script>
 (function(){
-var DATA={"dates":[{"d":"2026-12-02","n":"E mërkurë","j":1},{"d":"2026-12-03","n":"E enjte","j":1},{"d":"2026-12-04","n":"E premte","j":1},{"d":"2026-12-07","n":"E hënë","j":2},{"d":"2026-12-09","n":"E mërkurë","j":2},{"d":"2026-12-10","n":"E enjte","j":2},{"d":"2026-12-11","n":"E premte","j":2},{"d":"2026-12-14","n":"E hënë","j":3},{"d":"2026-12-15","n":"E martë","j":3}],"tests":[{"c":"10-A","d":0,"h":[3,4],"s":"Gjeografi","t":["DRINI GJECI"]},{"c":"10-A","d":0,"h":[5,6],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"10-B","d":0,"h":[1,2],"s":"Letërsi","t":["TEFTA NUREDINI"]},{"c":"10-B","d":0,"h":[3,4],"s":"Anglisht","t":["MANUSHAQE BRUÇI"]},{"c":"10-C","d":0,"h":[3,4],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-C","d":0,"h":[5,6],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-D","d":0,"h":[1,2],"s":"Qytetari","t":["ZAMIRA ELEZI"]},{"c":"10-E","d":0,"h":[3,4],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-F","d":0,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"10-G","d":0,"h":[1,2],"s":"Letërsi","t":["ERLIND KAMBERI"]},{"c":"10-H","d":0,"h":[4,5],"s":"Fizikë","t":["ROALDA DOMAZETI"]},{"c":"11-A","d":0,"h":[3,4],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"11-B","d":0,"h":[1,2],"s":"Letërsi","t":["FATMIR PACI"]},{"c":"11-C","d":0,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"11-C","d":0,"h":[3,4],"s":"Histori","t":["MIRANDA ÇIKU"]},{"c":"11-D","d":0,"h":[1,2],"s":"Matematikë","t":["RABAXHAN PILAFI"]},{"c":"11-D","d":0,"h":[5,6],"s":"Gjuhë shqipe","t":["MATILDA TAFA"]},{"c":"11-E","d":0,"h":[1,2],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-E","d":0,"h":[3,4],"s":"Letërsi","t":["RESMIJE BRAHIMI"]},{"c":"11-F","d":0,"h":[3,4],"s":"Matematikë","t":["RABAXHAN PILAFI"]},{"c":"11-F","d":0,"h":[5,6],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-G","d":0,"h":[3,4],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-G","d":0,"h":[5,6],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"12-A","d":0,"h":[1,2],"s":"Sociologji","t":["ILDA GROSHA"]},{"c":"12-B","d":0,"h":[5,6],"s":"Letërsi (zgj.)","t":["JURIDA ZEBI"]},{"c":"12-C","d":0,"h":[1,2],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"12-D","d":0,"h":[5,6],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"12-E","d":0,"h":[5,6],"s":"Gjuhë shqipe","t":["EDLIRA KALOSHI"]},{"c":"12-F","d":0,"h":[5,6],"s":"Psikologji","t":["ENADA HODA"]},{"c":"12-G","d":0,"h":[1,2],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-G","d":0,"h":[5,6],"s":"Gjuhë shqipe","t":["ELIDA RUÇI"]},{"c":"10-A","d":1,"h":[5,6],"s":"Qytetari","t":["DALLANDYSHE ZHUKA"]},{"c":"10-B","d":1,"h":[1,2],"s":"Gjuhë shqipe","t":["TEFTA NUREDINI"]},{"c":"10-C","d":1,"h":[3,4],"s":"Gjuhë shqipe","t":["TEFTA NUREDINI"]},{"c":"10-D","d":1,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-D","d":1,"h":[5,6],"s":"Matematikë","t":["ROALDA DOMAZETI"]},{"c":"10-E","d":1,"h":[1,2],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"10-E","d":1,"h":[5,6],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"10-F","d":1,"h":[3,4],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-G","d":1,"h":[1,2],"s":"Gjuhë shqipe","t":["ERLIND KAMBERI"]},{"c":"10-H","d":1,"h":[2,3],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"10-H","d":1,"h":[4,5],"s":"Matematikë","t":["ERIOLA ÇELA"]},{"c":"11-A","d":1,"h":[1,2],"s":"Letërsi","t":["FATMIR PACI"]},{"c":"11-A","d":1,"h":[5,6],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-B","d":1,"h":[3,4],"s":"Filozofi","t":["PREMTIM SHEHI"]},{"c":"11-B","d":1,"h":[5,6],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"11-C","d":1,"h":[1,2],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-D","d":1,"h":[5,6],"s":"Letërsi","t":["MATILDA TAFA"]},{"c":"11-E","d":1,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"11-F","d":1,"h":[5,6],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-G","d":1,"h":[1,2],"s":"Matematikë","t":["RABAXHAN PILAFI"]},{"c":"12-A","d":1,"h":[3,4],"s":"Gjuhë shqipe","t":["TENEDA TOÇI"]},{"c":"12-B","d":1,"h":[4,5],"s":"Sociologji","t":["ILDA GROSHA"]},{"c":"12-B","d":1,"h":[6,7],"s":"Gjeografi","t":["VALBONA VRANEZI"]},{"c":"12-C","d":1,"h":[5,6],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-D","d":1,"h":[1],"s":"Anglisht","t":["NERTILA HYSA"]},{"c":"12-D","d":1,"h":[7],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-E","d":1,"h":[1,2],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"12-E","d":1,"h":[5,6],"s":"Anglisht","t":["NERTILA HYSA"]},{"c":"12-F","d":1,"h":[4],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-G","d":1,"h":[4,5],"s":"Matematikë","t":["ALI NESIMI"]},{"c":"10-A","d":2,"h":[3,4],"s":"Matematikë","t":["ANILA DACI"]},{"c":"10-B","d":2,"h":[5,6],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"10-C","d":2,"h":[5,6],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"10-D","d":2,"h":[3,4],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-E","d":2,"h":[3,4],"s":"Matematikë","t":["ERIOLA ÇELA"]},{"c":"10-F","d":2,"h":[1,2],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"10-F","d":2,"h":[3,4],"s":"Gjuhë shqipe","t":["RESMIJE BRAHIMI"]},{"c":"10-G","d":2,"h":[3,4],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-G","d":2,"h":[5,6],"s":"Fizikë","t":["ROALDA DOMAZETI"]},{"c":"10-H","d":2,"h":[1,2],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-H","d":2,"h":[3,4],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"11-A","d":2,"h":[1,2],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-B","d":2,"h":[1,2],"s":"Gjuhë shqipe","t":["FATMIR PACI"]},{"c":"11-C","d":2,"h":[3,4],"s":"Gjuhë shqipe","t":["JURIDA ZEBI"]},{"c":"11-D","d":2,"h":[1,2],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"11-E","d":2,"h":[3,4],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-F","d":2,"h":[3,4],"s":"Gjuhë shqipe","t":["MATILDA TAFA"]},{"c":"11-G","d":2,"h":[3,4],"s":"Letërsi","t":["BUKURIE TUFA"]},{"c":"12-A","d":2,"h":[3,4],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-A","d":2,"h":[5,6],"s":"Letërsi (zgj.)","t":["JURIDA ZEBI"]},{"c":"12-B","d":2,"h":[3,4],"s":"Psikologji","t":["ENADA HODA"]},{"c":"12-C","d":2,"h":[3,4],"s":"Matematikë","t":["SADIN TOLA"]},{"c":"12-D","d":2,"h":[1,2],"s":"Matematikë","t":["SADIN TOLA"]},{"c":"12-E","d":2,"h":[5,6],"s":"Letërsi","t":["EDLIRA KALOSHI"]},{"c":"12-F","d":2,"h":[3,4],"s":"Gjeografi","t":["VALBONA VRANEZI"]},{"c":"12-F","d":2,"h":[5,6],"s":"Gjuhë shqipe","t":["ELIDA RUÇI"]},{"c":"12-G","d":2,"h":[3,4],"s":"Fizikë","t":["RIFAN ZHUZHI"]},{"c":"10-A","d":3,"h":[1,2],"s":"Gjuhë shqipe","t":["MATILDA TAFA"]},{"c":"10-A","d":3,"h":[4,5],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-B","d":3,"h":[3,4],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"10-C","d":3,"h":[1,2],"s":"Qytetari","t":["ZAMIRA ELEZI"]},{"c":"10-C","d":3,"h":[3],"s":"Anglisht","t":["MANUSHAQE BRUÇI"]},{"c":"10-D","d":3,"h":[1,2],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-D","d":3,"h":[3,4],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-E","d":3,"h":[1,2],"s":"Qytetari","t":["ESMERALDA LUSHA"]},{"c":"10-E","d":3,"h":[5,6],"s":"Gjuhë shqipe","t":["ERLIND KAMBERI"]},{"c":"10-F","d":3,"h":[1,2],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"10-F","d":3,"h":[3,4],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"10-G","d":3,"h":[5,6],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"10-H","d":3,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-H","d":3,"h":[5,6],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"11-A","d":3,"h":[1,2],"s":"Gjuhë shqipe","t":["FATMIR PACI"]},{"c":"11-B","d":3,"h":[1,2],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-B","d":3,"h":[3,4],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-C","d":3,"h":[1,2],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"11-C","d":3,"h":[5,6],"s":"Filozofi","t":["PREMTIM SHEHI"]},{"c":"11-D","d":3,"h":[3,4],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-E","d":3,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-E","d":3,"h":[5,6],"s":"Gjuhë shqipe","t":["MATILDA TAFA"]},{"c":"11-F","d":3,"h":[1,2],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"11-F","d":3,"h":[3,4],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-G","d":3,"h":[1,2],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"11-G","d":3,"h":[3,4],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"12-A","d":3,"h":[5,6],"s":"Psikologji","t":["ENADA HODA"]},{"c":"12-B","d":3,"h":[1,2],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"12-B","d":3,"h":[5,6],"s":"Letërsi","t":["TENEDA TOÇI"]},{"c":"12-C","d":3,"h":[1,2],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"12-D","d":3,"h":[3,4],"s":"Letërsi","t":["EDLIRA KALOSHI"]},{"c":"12-E","d":3,"h":[3,4],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"12-F","d":3,"h":[1,2],"s":"Letërsi (zgj.)","t":["JURIDA ZEBI"]},{"c":"12-F","d":3,"h":[3,4],"s":"Histori","t":["PREMTIM SHEHI"]},{"c":"12-G","d":3,"h":[3,4],"s":"Letërsi","t":["ELIDA RUÇI"]},{"c":"10-A","d":4,"h":[1,2],"s":"Histori","t":["MIRANDA ÇIKU"]},{"c":"10-B","d":4,"h":[5,6],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-C","d":4,"h":[1,2],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-D","d":4,"h":[5,6],"s":"Anglisht","t":["MANUSHAQE BRUÇI"]},{"c":"10-E","d":4,"h":[5,6],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-F","d":4,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-G","d":4,"h":[3,4],"s":"Matematikë","t":["ERIOLA ÇELA"]},{"c":"10-G","d":4,"h":[5,6],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"10-H","d":4,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-A","d":4,"h":[1,2],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-B","d":4,"h":[4,5],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-C","d":4,"h":[5,6],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"11-D","d":4,"h":[3,4],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-E","d":4,"h":[5,6],"s":"Filozofi","t":["ILDA GROSHA"]},{"c":"11-F","d":4,"h":[1,2],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"12-A","d":4,"h":[3,4],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"12-B","d":4,"h":[1,2],"s":"Matematikë","t":["ROALDA DOMAZETI"]},{"c":"12-C","d":4,"h":[5,6],"s":"Fizikë","t":["RIFAN ZHUZHI"]},{"c":"12-D","d":4,"h":[3,4],"s":"Gjuhë shqipe","t":["EDLIRA KALOSHI"]},{"c":"12-E","d":4,"h":[4],"s":"Ekonomi","t":["ILDA GROSHA"]},{"c":"12-F","d":4,"h":[1,2],"s":"Matematikë","t":["ALI NESIMI"]},{"c":"12-G","d":4,"h":[3,4],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"10-A","d":5,"h":[3,4],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"10-B","d":5,"h":[5,6],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-D","d":5,"h":[3,4],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"10-E","d":5,"h":[3,4],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-F","d":5,"h":[1,2],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"10-H","d":5,"h":[6,7],"s":"Qytetari","t":["ESMERALDA LUSHA"]},{"c":"11-A","d":5,"h":[3,4],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-B","d":5,"h":[1,2],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-C","d":5,"h":[5,6],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-D","d":5,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-E","d":5,"h":[3,4],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-F","d":5,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-G","d":5,"h":[5,6],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"12-A","d":5,"h":[1,2],"s":"Gjeografi","t":["VALBONA VRANEZI"]},{"c":"12-A","d":5,"h":[5,6],"s":"Histori","t":["PREMTIM SHEHI"]},{"c":"12-B","d":5,"h":[3],"s":"Anglisht","t":["ARMELDA ISKURTI"]},{"c":"12-C","d":5,"h":[3,4],"s":"Gjuhë shqipe","t":["EDLIRA KALOSHI"]},{"c":"12-D","d":5,"h":[4,5],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"12-E","d":5,"h":[3,4],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"12-F","d":5,"h":[5,6],"s":"Letërsi","t":["ELIDA RUÇI"]},{"c":"12-G","d":5,"h":[1],"s":"Anglisht","t":["ARMELDA ISKURTI"]},{"c":"10-A","d":6,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-B","d":6,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-B","d":6,"h":[3,4],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"10-C","d":6,"h":[1,2],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"10-D","d":6,"h":[1,2],"s":"Letërsi","t":["BUKURIE TUFA"]},{"c":"10-E","d":6,"h":[1,2],"s":"Letërsi","t":["ERLIND KAMBERI"]},{"c":"10-F","d":6,"h":[5,6],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-G","d":6,"h":[1,2],"s":"Qytetari","t":["ESMERALDA LUSHA"]},{"c":"10-H","d":6,"h":[5,6],"s":"Gjuhë shqipe","t":["ERLIND KAMBERI"]},{"c":"11-A","d":6,"h":[3,4],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-B","d":6,"h":[5,6],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-D","d":6,"h":[3],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"11-D","d":6,"h":[4,5],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-E","d":6,"h":[5,6],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-F","d":6,"h":[5,6],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"11-G","d":6,"h":[5,6],"s":"Filozofi","t":["ENADA HODA"]},{"c":"12-A","d":6,"h":[1,2],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"12-B","d":6,"h":[1,2],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-C","d":6,"h":[1,2],"s":"Anglisht","t":["NERTILA HYSA"]},{"c":"12-D","d":6,"h":[5,6],"s":"Fizikë","t":["RIFAN ZHUZHI"]},{"c":"12-E","d":6,"h":[1,2],"s":"Matematikë","t":["ALI NESIMI"]},{"c":"12-G","d":6,"h":[5,6],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"10-E","d":7,"h":[3,4],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-F","d":7,"h":[5,6],"s":"Letërsi","t":["RESMIJE BRAHIMI"]},{"c":"11-E","d":7,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-G","d":7,"h":[5,6],"s":"Gjuhë shqipe","t":["BUKURIE TUFA"]},{"c":"12-F","d":7,"h":[5,6],"s":"Anglisht","t":["ARMELDA ISKURTI"]},{"c":"10-A","d":8,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"10-A","d":8,"h":[5,6],"s":"Letërsi","t":["RESMIJE BRAHIMI"]},{"c":"10-B","d":8,"h":[3,4],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-B","d":8,"h":[5,6],"s":"Qytetari","t":["VALBONA VRANEZI"]},{"c":"10-C","d":8,"h":[1,2],"s":"Letërsi","t":["TEFTA NUREDINI"]},{"c":"10-C","d":8,"h":[3,4],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-D","d":8,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-D","d":8,"h":[5,6],"s":"Gjuhë shqipe","t":["JURIDA ZEBI"]},{"c":"10-E","d":8,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-F","d":8,"h":[4,5],"s":"Qytetari","t":["ELIDA ÇERA"]},{"c":"10-G","d":8,"h":[1,2],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"10-G","d":8,"h":[4,5],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"10-H","d":8,"h":[5,6],"s":"Letërsi","t":["ERLIND KAMBERI"]},{"c":"11-A","d":8,"h":[3,4],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"11-A","d":8,"h":[5,6],"s":"Filozofi","t":["ILDA GROSHA"]},{"c":"11-B","d":8,"h":[4,5],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-B","d":8,"h":[6,7],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-C","d":8,"h":[1,2],"s":"Letërsi","t":["FATMIR PACI"]},{"c":"11-C","d":8,"h":[4,5],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-D","d":8,"h":[1,2],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"11-D","d":8,"h":[5,6],"s":"Filozofi","t":["ENADA HODA"]},{"c":"11-E","d":8,"h":[1,2],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-F","d":8,"h":[1,2],"s":"Letërsi","t":["MATILDA TAFA"]},{"c":"11-F","d":8,"h":[3,4],"s":"Filozofi","t":["ILDA GROSHA"]},{"c":"11-G","d":8,"h":[3,4],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"12-A","d":8,"h":[5,6],"s":"Letërsi","t":["TENEDA TOÇI"]},{"c":"12-B","d":8,"h":[3,4],"s":"Gjuhë shqipe","t":["TENEDA TOÇI"]},{"c":"12-C","d":8,"h":[5,6],"s":"Letërsi","t":["EDLIRA KALOSHI"]},{"c":"12-F","d":8,"h":[1,2],"s":"Sociologji","t":["ILDA GROSHA"]}]};
-if((window.ORARI_CILESIMET||{}).grafiku===false){document.querySelector('.page').innerHTML='<a class="back" href="index.html">&larr; Kryefaqja</a><div class="empty" style="margin-top:20px">Grafiku i testimeve nuk është i disponueshëm për momentin.</div>';return;}
+var DATA={"dates":[{"d":"2026-12-02","n":"E mërkurë","j":1},{"d":"2026-12-03","n":"E enjte","j":1},{"d":"2026-12-04","n":"E premte","j":1},{"d":"2026-12-07","n":"E hënë","j":2},{"d":"2026-12-09","n":"E mërkurë","j":2},{"d":"2026-12-10","n":"E enjte","j":2},{"d":"2026-12-11","n":"E premte","j":2},{"d":"2026-12-14","n":"E hënë","j":"pas"},{"d":"2026-12-15","n":"E martë","j":"pas"}],"tests":[{"c":"10-A","d":0,"h":[3,4],"s":"Gjeografi","t":["DRINI GJECI"]},{"c":"10-A","d":0,"h":[5,6],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"10-A","d":1,"h":[5,6],"s":"Qytetari","t":["DALLANDYSHE ZHUKA"]},{"c":"10-A","d":2,"h":[3,4],"s":"Matematikë","t":["ANILA DACI"]},{"c":"10-A","d":3,"h":[1,2],"s":"Gjuhë Shqipe","t":["MATILDA TAFA"]},{"c":"10-A","d":3,"h":[4,5],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-A","d":4,"h":[1,2],"s":"Histori","t":["MIRANDA ÇIKU"]},{"c":"10-A","d":5,"h":[3,4],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"10-A","d":6,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-A","d":8,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"10-A","d":8,"h":[5,6],"s":"Letërsi","t":["RESMIJE BRAHIMI"]},{"c":"10-B","d":0,"h":[1,2],"s":"Letërsi","t":["TEFTA NUREDINI"]},{"c":"10-B","d":0,"h":[3,4],"s":"Anglisht","t":["MANUSHAQE BRUÇI"]},{"c":"10-B","d":1,"h":[1,2],"s":"Gjuhë Shqipe","t":["TEFTA NUREDINI"]},{"c":"10-B","d":2,"h":[5,6],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"10-B","d":3,"h":[3,4],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"10-B","d":4,"h":[5,6],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-B","d":5,"h":[5,6],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-B","d":6,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-B","d":6,"h":[3,4],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"10-B","d":8,"h":[3,4],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-B","d":8,"h":[5,6],"s":"Qytetari","t":["VALBONA VRANEZI"]},{"c":"10-C","d":0,"h":[3,4],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-C","d":0,"h":[5,6],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-C","d":1,"h":[3,4],"s":"Gjuhë Shqipe","t":["TEFTA NUREDINI"]},{"c":"10-C","d":2,"h":[5,6],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"10-C","d":3,"h":[1,2],"s":"Qytetari","t":["ZAMIRA ELEZI"]},{"c":"10-C","d":3,"h":[3],"s":"Anglisht","t":["MANUSHAQE BRUÇI"]},{"c":"10-C","d":4,"h":[1,2],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-C","d":6,"h":[1,2],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"10-C","d":8,"h":[1,2],"s":"Letërsi","t":["TEFTA NUREDINI"]},{"c":"10-C","d":8,"h":[3,4],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-D","d":0,"h":[1,2],"s":"Qytetari","t":["ZAMIRA ELEZI"]},{"c":"10-D","d":1,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-D","d":1,"h":[5,6],"s":"Matematikë","t":["ROALDA DOMAZETI"]},{"c":"10-D","d":2,"h":[3,4],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-D","d":3,"h":[1,2],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-D","d":3,"h":[3,4],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-D","d":4,"h":[5,6],"s":"Anglisht","t":["MANUSHAQE BRUÇI"]},{"c":"10-D","d":5,"h":[3,4],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"10-D","d":6,"h":[1,2],"s":"Letërsi","t":["BUKURIE TUFA"]},{"c":"10-D","d":8,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-D","d":8,"h":[5,6],"s":"Gjuhë Shqipe","t":["JURIDA ZEBI"]},{"c":"10-E","d":0,"h":[3,4],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-E","d":1,"h":[1,2],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"10-E","d":1,"h":[5,6],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"10-E","d":2,"h":[3,4],"s":"Matematikë","t":["ERIOLA ÇELA"]},{"c":"10-E","d":3,"h":[1,2],"s":"Qytetari","t":["ESMERALDA LUSHA"]},{"c":"10-E","d":3,"h":[5,6],"s":"Gjuhë Shqipe","t":["ERLIND KAMBERI"]},{"c":"10-E","d":4,"h":[5,6],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-E","d":5,"h":[3,4],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-E","d":6,"h":[1,2],"s":"Letërsi","t":["ERLIND KAMBERI"]},{"c":"10-E","d":7,"h":[3,4],"s":"Histori","t":["MARJANA ZEBI"]},{"c":"10-E","d":8,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-F","d":0,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"10-F","d":1,"h":[3,4],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-F","d":2,"h":[1,2],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"10-F","d":2,"h":[3,4],"s":"Gjuhë Shqipe","t":["RESMIJE BRAHIMI"]},{"c":"10-F","d":3,"h":[1,2],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"10-F","d":3,"h":[3,4],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"10-F","d":4,"h":[1,2],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"10-F","d":5,"h":[1,2],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"10-F","d":6,"h":[5,6],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-F","d":7,"h":[5,6],"s":"Letërsi","t":["RESMIJE BRAHIMI"]},{"c":"10-F","d":8,"h":[4,5],"s":"Qytetari","t":["ELIDA ÇERA"]},{"c":"10-G","d":0,"h":[1,2],"s":"Letërsi","t":["ERLIND KAMBERI"]},{"c":"10-G","d":1,"h":[1,2],"s":"Gjuhë Shqipe","t":["ERLIND KAMBERI"]},{"c":"10-G","d":2,"h":[3,4],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-G","d":2,"h":[5,6],"s":"Fizikë","t":["ROALDA DOMAZETI"]},{"c":"10-G","d":3,"h":[5,6],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"10-G","d":4,"h":[3,4],"s":"Matematikë","t":["ERIOLA ÇELA"]},{"c":"10-G","d":4,"h":[5,6],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"10-G","d":6,"h":[1,2],"s":"Qytetari","t":["ESMERALDA LUSHA"]},{"c":"10-G","d":8,"h":[1,2],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"10-G","d":8,"h":[4,5],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"10-H","d":0,"h":[4,5],"s":"Fizikë","t":["ROALDA DOMAZETI"]},{"c":"10-H","d":1,"h":[2,3],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"10-H","d":1,"h":[4,5],"s":"Matematikë","t":["ERIOLA ÇELA"]},{"c":"10-H","d":2,"h":[1,2],"s":"Gjeografi","t":["ZAMIRA ELEZI"]},{"c":"10-H","d":2,"h":[3,4],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"10-H","d":3,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"10-H","d":3,"h":[5,6],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"10-H","d":4,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"10-H","d":5,"h":[6,7],"s":"Qytetari","t":["ESMERALDA LUSHA"]},{"c":"10-H","d":6,"h":[5,6],"s":"Gjuhë Shqipe","t":["ERLIND KAMBERI"]},{"c":"10-H","d":8,"h":[5,6],"s":"Letërsi","t":["ERLIND KAMBERI"]},{"c":"11-A","d":0,"h":[3,4],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"11-A","d":1,"h":[1,2],"s":"Letërsi","t":["FATMIR PACI"]},{"c":"11-A","d":1,"h":[5,6],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-A","d":2,"h":[1,2],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-A","d":3,"h":[1,2],"s":"Gjuhë Shqipe","t":["FATMIR PACI"]},{"c":"11-A","d":4,"h":[1,2],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-A","d":5,"h":[3,4],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-A","d":6,"h":[3,4],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-A","d":8,"h":[3,4],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"11-A","d":8,"h":[5,6],"s":"Filozofi","t":["ILDA GROSHA"]},{"c":"11-B","d":0,"h":[1,2],"s":"Letërsi","t":["FATMIR PACI"]},{"c":"11-B","d":1,"h":[3,4],"s":"Filozofi","t":["PREMTIM SHEHI"]},{"c":"11-B","d":1,"h":[5,6],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"11-B","d":2,"h":[1,2],"s":"Gjuhë Shqipe","t":["FATMIR PACI"]},{"c":"11-B","d":3,"h":[1,2],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-B","d":3,"h":[3,4],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-B","d":4,"h":[4,5],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-B","d":5,"h":[1,2],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-B","d":6,"h":[5,6],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-B","d":8,"h":[4,5],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-B","d":8,"h":[6,7],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-C","d":0,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"11-C","d":0,"h":[3,4],"s":"Histori","t":["MIRANDA ÇIKU"]},{"c":"11-C","d":1,"h":[1,2],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-C","d":2,"h":[3,4],"s":"Gjuhë Shqipe","t":["JURIDA ZEBI"]},{"c":"11-C","d":3,"h":[1,2],"s":"Anglisht","t":["ERJOLA LATA"]},{"c":"11-C","d":3,"h":[5,6],"s":"Filozofi","t":["PREMTIM SHEHI"]},{"c":"11-C","d":4,"h":[5,6],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"11-C","d":5,"h":[5,6],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-C","d":8,"h":[1,2],"s":"Letërsi","t":["FATMIR PACI"]},{"c":"11-C","d":8,"h":[4,5],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-D","d":0,"h":[1,2],"s":"Matematikë","t":["RABAXHAN PILAFI"]},{"c":"11-D","d":0,"h":[5,6],"s":"Gjuhë Shqipe","t":["MATILDA TAFA"]},{"c":"11-D","d":1,"h":[5,6],"s":"Letërsi","t":["MATILDA TAFA"]},{"c":"11-D","d":2,"h":[1,2],"s":"Gjeografi","t":["MARINGLENA SELAMI"]},{"c":"11-D","d":3,"h":[3,4],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-D","d":4,"h":[3,4],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-D","d":5,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-D","d":6,"h":[3],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"11-D","d":6,"h":[4,5],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-D","d":8,"h":[1,2],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"11-D","d":8,"h":[5,6],"s":"Filozofi","t":["ENADA HODA"]},{"c":"11-E","d":0,"h":[1,2],"s":"Matematikë","t":["ANILA DACI"]},{"c":"11-E","d":0,"h":[3,4],"s":"Letërsi","t":["RESMIJE BRAHIMI"]},{"c":"11-E","d":1,"h":[1,2],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"11-E","d":2,"h":[3,4],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-E","d":3,"h":[3,4],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"11-E","d":3,"h":[5,6],"s":"Gjuhë Shqipe","t":["MATILDA TAFA"]},{"c":"11-E","d":4,"h":[5,6],"s":"Filozofi","t":["ILDA GROSHA"]},{"c":"11-E","d":5,"h":[3,4],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-E","d":6,"h":[5,6],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-E","d":7,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-E","d":8,"h":[1,2],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-F","d":0,"h":[3,4],"s":"Matematikë","t":["RABAXHAN PILAFI"]},{"c":"11-F","d":0,"h":[5,6],"s":"Anglisht","t":["ALBINA SHAHI"]},{"c":"11-F","d":1,"h":[5,6],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-F","d":2,"h":[3,4],"s":"Gjuhë Shqipe","t":["MATILDA TAFA"]},{"c":"11-F","d":3,"h":[1,2],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"11-F","d":3,"h":[3,4],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-F","d":4,"h":[1,2],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-F","d":5,"h":[1,2],"s":"Gjermanisht","t":["OLIGERTA SULA"]},{"c":"11-F","d":6,"h":[5,6],"s":"Kimi","t":["EMANUELA HOXHA"]},{"c":"11-F","d":8,"h":[1,2],"s":"Letërsi","t":["MATILDA TAFA"]},{"c":"11-F","d":8,"h":[3,4],"s":"Filozofi","t":["ILDA GROSHA"]},{"c":"11-G","d":0,"h":[3,4],"s":"Histori","t":["ESMERALDA LUSHA"]},{"c":"11-G","d":0,"h":[5,6],"s":"Fizikë","t":["ROVENA KIÇI"]},{"c":"11-G","d":1,"h":[1,2],"s":"Matematikë","t":["RABAXHAN PILAFI"]},{"c":"11-G","d":2,"h":[3,4],"s":"Letërsi","t":["BUKURIE TUFA"]},{"c":"11-G","d":3,"h":[1,2],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"11-G","d":3,"h":[3,4],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"11-G","d":5,"h":[5,6],"s":"Gjeografi","t":["ELIDA ÇERA"]},{"c":"11-G","d":6,"h":[5,6],"s":"Filozofi","t":["ENADA HODA"]},{"c":"11-G","d":7,"h":[5,6],"s":"Gjuhë Shqipe","t":["BUKURIE TUFA"]},{"c":"11-G","d":8,"h":[3,4],"s":"Kimi","t":["GJUZIANA HOXHA"]},{"c":"12-A","d":0,"h":[1,2],"s":"Sociologji","t":["ILDA GROSHA"]},{"c":"12-A","d":1,"h":[3,4],"s":"Gjuhë Shqipe","t":["TENEDA TOÇI"]},{"c":"12-A","d":2,"h":[3,4],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-A","d":2,"h":[5,6],"s":"Letërsi (zgj.)","t":["JURIDA ZEBI"]},{"c":"12-A","d":3,"h":[5,6],"s":"Psikologji","t":["ENADA HODA"]},{"c":"12-A","d":4,"h":[3,4],"s":"Matematikë","t":["DENIS LAMULLARI"]},{"c":"12-A","d":5,"h":[1,2],"s":"Gjeografi","t":["VALBONA VRANEZI"]},{"c":"12-A","d":5,"h":[5,6],"s":"Histori","t":["PREMTIM SHEHI"]},{"c":"12-A","d":6,"h":[1,2],"s":"Anglisht","t":["BELIZA TOMÇINI"]},{"c":"12-A","d":8,"h":[5,6],"s":"Letërsi","t":["TENEDA TOÇI"]},{"c":"12-B","d":0,"h":[5,6],"s":"Letërsi (zgj.)","t":["JURIDA ZEBI"]},{"c":"12-B","d":1,"h":[4,5],"s":"Sociologji","t":["ILDA GROSHA"]},{"c":"12-B","d":1,"h":[6,7],"s":"Gjeografi","t":["VALBONA VRANEZI"]},{"c":"12-B","d":2,"h":[3,4],"s":"Psikologji","t":["ENADA HODA"]},{"c":"12-B","d":3,"h":[1,2],"s":"Histori","t":["DALLANDYSHE ZHUKA"]},{"c":"12-B","d":3,"h":[5,6],"s":"Letërsi","t":["TENEDA TOÇI"]},{"c":"12-B","d":4,"h":[1,2],"s":"Matematikë","t":["ROALDA DOMAZETI"]},{"c":"12-B","d":5,"h":[3],"s":"Anglisht","t":["ARMELDA ISKURTI"]},{"c":"12-B","d":6,"h":[1,2],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-B","d":8,"h":[3,4],"s":"Gjuhë Shqipe","t":["TENEDA TOÇI"]},{"c":"12-C","d":0,"h":[1,2],"s":"Biologji","t":["VALBONA MUÇA"]},{"c":"12-C","d":1,"h":[5,6],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-C","d":2,"h":[3,4],"s":"Matematikë","t":["SADIN TOLA"]},{"c":"12-C","d":3,"h":[1,2],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"12-C","d":4,"h":[5,6],"s":"Fizikë","t":["RIFAN ZHUZHI"]},{"c":"12-C","d":5,"h":[3,4],"s":"Gjuhë Shqipe","t":["EDLIRA KALOSHI"]},{"c":"12-C","d":6,"h":[1,2],"s":"Anglisht","t":["NERTILA HYSA"]},{"c":"12-C","d":8,"h":[5,6],"s":"Letërsi","t":["EDLIRA KALOSHI"]},{"c":"12-D","d":0,"h":[5,6],"s":"Biologji","t":["DIANA HOXHA"]},{"c":"12-D","d":1,"h":[1],"s":"Anglisht","t":["NERTILA HYSA"]},{"c":"12-D","d":1,"h":[7],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-D","d":2,"h":[1,2],"s":"Matematikë","t":["SADIN TOLA"]},{"c":"12-D","d":3,"h":[3,4],"s":"Letërsi","t":["EDLIRA KALOSHI"]},{"c":"12-D","d":4,"h":[3,4],"s":"Gjuhë Shqipe","t":["EDLIRA KALOSHI"]},{"c":"12-D","d":5,"h":[4,5],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"12-D","d":6,"h":[5,6],"s":"Fizikë","t":["RIFAN ZHUZHI"]},{"c":"12-E","d":0,"h":[5,6],"s":"Gjuhë Shqipe","t":["EDLIRA KALOSHI"]},{"c":"12-E","d":1,"h":[1,2],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"12-E","d":1,"h":[5,6],"s":"Anglisht","t":["NERTILA HYSA"]},{"c":"12-E","d":2,"h":[5,6],"s":"Letërsi","t":["EDLIRA KALOSHI"]},{"c":"12-E","d":3,"h":[3,4],"s":"Kimi","t":["LORENCA KARASANI"]},{"c":"12-E","d":4,"h":[4],"s":"Ekonomi","t":["ILDA GROSHA"]},{"c":"12-E","d":5,"h":[3,4],"s":"Fizikë","t":["BLERIM LAZIMI"]},{"c":"12-E","d":6,"h":[1,2],"s":"Matematikë","t":["ALI NESIMI"]},{"c":"12-F","d":0,"h":[5,6],"s":"Psikologji","t":["ENADA HODA"]},{"c":"12-F","d":1,"h":[4],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-F","d":2,"h":[3,4],"s":"Gjeografi","t":["VALBONA VRANEZI"]},{"c":"12-F","d":2,"h":[5,6],"s":"Gjuhë Shqipe","t":["ELIDA RUÇI"]},{"c":"12-F","d":3,"h":[1,2],"s":"Letërsi (zgj.)","t":["JURIDA ZEBI"]},{"c":"12-F","d":3,"h":[3,4],"s":"Histori","t":["PREMTIM SHEHI"]},{"c":"12-F","d":4,"h":[1,2],"s":"Matematikë","t":["ALI NESIMI"]},{"c":"12-F","d":5,"h":[5,6],"s":"Letërsi","t":["ELIDA RUÇI"]},{"c":"12-F","d":7,"h":[5,6],"s":"Anglisht","t":["ARMELDA ISKURTI"]},{"c":"12-F","d":8,"h":[1,2],"s":"Sociologji","t":["ILDA GROSHA"]},{"c":"12-G","d":0,"h":[1,2],"s":"Ekonomi","t":["LILJANA SADIKAJ"]},{"c":"12-G","d":0,"h":[5,6],"s":"Gjuhë Shqipe","t":["ELIDA RUÇI"]},{"c":"12-G","d":1,"h":[4,5],"s":"Matematikë","t":["ALI NESIMI"]},{"c":"12-G","d":2,"h":[3,4],"s":"Fizikë","t":["RIFAN ZHUZHI"]},{"c":"12-G","d":3,"h":[3,4],"s":"Letërsi","t":["ELIDA RUÇI"]},{"c":"12-G","d":4,"h":[3,4],"s":"Biologji","t":["DONALDA VRANIÇI"]},{"c":"12-G","d":5,"h":[1],"s":"Anglisht","t":["ARMELDA ISKURTI"]},{"c":"12-G","d":6,"h":[5,6],"s":"Kimi","t":["LORENCA KARASANI"]}],"model":{"classes":["10-A","10-B","10-C","10-D","10-E","10-F","10-G","10-H","11-A","11-B","11-C","11-D","11-E","11-F","11-G","12-A","12-B","12-C","12-D","12-E","12-F","12-G"],"title":"GRAFIKU I TESTIMEVE (PERIUDHA E PARË)","dayInfo":[{"di":0,"iso":"2026-12-02","nm":"E Mërkurë","r0":0,"rows":6,"l1":"E MËRKURË","l2":"2 DHJETOR 2026","wk":"2026-11-30","wl":"JAVA 1","plain":"E Mërkurë 2 dhjetor 2026"},{"di":1,"iso":"2026-12-03","nm":"E Enjte","r0":6,"rows":7,"l1":"E ENJTE","l2":"3 DHJETOR 2026","wk":"2026-11-30","wl":"JAVA 1","plain":"E Enjte 3 dhjetor 2026"},{"di":2,"iso":"2026-12-04","nm":"E Premte","r0":13,"rows":6,"l1":"E PREMTE","l2":"4 DHJETOR 2026","wk":"2026-11-30","wl":"JAVA 1","plain":"E Premte 4 dhjetor 2026"},{"di":3,"iso":"2026-12-07","nm":"E Hënë","r0":19,"rows":6,"l1":"E HËNË","l2":"7 DHJETOR 2026","wk":"2026-12-07","wl":"JAVA 2","plain":"E Hënë 7 dhjetor 2026"},{"di":4,"iso":"2026-12-09","nm":"E Mërkurë","r0":25,"rows":6,"l1":"E MËRKURË","l2":"9 DHJETOR 2026","wk":"2026-12-07","wl":"JAVA 2","plain":"E Mërkurë 9 dhjetor 2026"},{"di":5,"iso":"2026-12-10","nm":"E Enjte","r0":31,"rows":7,"l1":"E ENJTE","l2":"10 DHJETOR 2026","wk":"2026-12-07","wl":"JAVA 2","plain":"E Enjte 10 dhjetor 2026"},{"di":6,"iso":"2026-12-11","nm":"E Premte","r0":38,"rows":6,"l1":"E PREMTE","l2":"11 DHJETOR 2026","wk":"2026-12-07","wl":"JAVA 2","plain":"E Premte 11 dhjetor 2026"},{"di":7,"iso":"2026-12-14","nm":"E Hënë","r0":44,"rows":6,"l1":"E HËNË","l2":"14 DHJETOR 2026","wk":"2026-12-14","wl":"JAVA PAS","plain":"E Hënë 14 dhjetor 2026"},{"di":8,"iso":"2026-12-15","nm":"E Martë","r0":50,"rows":7,"l1":"E MARTË","l2":"15 DHJETOR 2026","wk":"2026-12-14","wl":"JAVA PAS","plain":"E Martë 15 dhjetor 2026"}],"weeks":[{"wk":"2026-11-30","label":"JAVA 1","r0":0,"rows":19},{"wk":"2026-12-07","label":"JAVA 2","r0":19,"rows":25},{"wk":"2026-12-14","label":"JAVA PAS","r0":44,"rows":13}],"rowInfo":[{"di":0,"p":1},{"di":0,"p":2},{"di":0,"p":3},{"di":0,"p":4},{"di":0,"p":5},{"di":0,"p":6},{"di":1,"p":1},{"di":1,"p":2},{"di":1,"p":3},{"di":1,"p":4},{"di":1,"p":5},{"di":1,"p":6},{"di":1,"p":7},{"di":2,"p":1},{"di":2,"p":2},{"di":2,"p":3},{"di":2,"p":4},{"di":2,"p":5},{"di":2,"p":6},{"di":3,"p":1},{"di":3,"p":2},{"di":3,"p":3},{"di":3,"p":4},{"di":3,"p":5},{"di":3,"p":6},{"di":4,"p":1},{"di":4,"p":2},{"di":4,"p":3},{"di":4,"p":4},{"di":4,"p":5},{"di":4,"p":6},{"di":5,"p":1},{"di":5,"p":2},{"di":5,"p":3},{"di":5,"p":4},{"di":5,"p":5},{"di":5,"p":6},{"di":5,"p":7},{"di":6,"p":1},{"di":6,"p":2},{"di":6,"p":3},{"di":6,"p":4},{"di":6,"p":5},{"di":6,"p":6},{"di":7,"p":1},{"di":7,"p":2},{"di":7,"p":3},{"di":7,"p":4},{"di":7,"p":5},{"di":7,"p":6},{"di":8,"p":1},{"di":8,"p":2},{"di":8,"p":3},{"di":8,"p":4},{"di":8,"p":5},{"di":8,"p":6},{"di":8,"p":7}],"total":57,"grid":{"10-A":[null,null,{"text":"GJEOG","len":2},null,{"text":"KIMI","len":2},null,null,null,null,null,{"text":"QYTE","len":2},null,null,null,null,{"text":"MATEM","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,{"text":"FIZIKE","len":2},null,null,{"text":"HIST","len":2},null,null,null,null,null,null,null,{"text":"ANGL","len":2},null,null,null,null,{"text":"Gjerma","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,{"text":"BIOLO","len":2},null,{"text":"LET","len":2},null,null],"10-B":[{"text":"LET","len":2},null,{"text":"ANGL","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,null,null,null,null,null,{"text":"BIOLO","len":2},null,null,null,{"text":"GJEOG","len":2},null,null,null,null,null,null,null,{"text":"HIST","len":2},null,null,null,null,null,{"text":"Gjerma","len":2},null,null,{"text":"FIZIKE","len":2},null,{"text":"MATEM","len":2},null,null,null,null,null,null,null,null,null,null,null,{"text":"KIMI","len":2},null,{"text":"QYTE","len":2},null,null],"10-C":[null,null,{"text":"GJEOG","len":2},null,{"text":"KIMI","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,null,null,null,{"text":"MATEM","len":2},null,{"text":"QYTE","len":2},null,{"text":"ANGL","len":1},null,null,null,{"text":"HIST","len":2},null,null,null,null,null,null,null,null,null,null,null,null,{"text":"BIOLO","len":2},null,null,null,null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,{"text":"FIZIKE","len":2},null,null,null,null],"10-D":[{"text":"QYTE","len":2},null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,{"text":"MATEM","len":2},null,null,null,null,{"text":"Gjerma","len":2},null,null,null,{"text":"HIST","len":2},null,{"text":"GJEOG","len":2},null,null,null,null,null,null,null,{"text":"ANGL","len":2},null,null,null,{"text":"BIOLO","len":2},null,null,null,null,{"text":"LET","len":2},null,null,null,null,null,null,null,null,null,null,null,{"text":"KIMI","len":2},null,null,null,{"text":"GJUHË","len":2},null,null],"10-E":[null,null,{"text":"Gjerma","len":2},null,null,null,{"text":"BIOLO","len":2},null,null,null,{"text":"ANGL","len":2},null,null,null,null,{"text":"MATEM","len":2},null,null,null,{"text":"QYTE","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,{"text":"GJEOG","len":2},null,null,null,{"text":"KIMI","len":2},null,null,null,null,{"text":"LET","len":2},null,null,null,null,null,null,null,{"text":"HIST","len":2},null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,null],"10-F":[null,null,{"text":"BIOLO","len":2},null,null,null,null,null,{"text":"GJEOG","len":2},null,null,null,null,{"text":"ANGL","len":2},null,{"text":"GJUHË","len":2},null,null,null,{"text":"MATEM","len":2},null,{"text":"HIST","len":2},null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,null,null,null,null,{"text":"Gjerma","len":2},null,null,null,null,null,{"text":"LET","len":2},null,null,null,null,{"text":"QYTE","len":2},null,null,null],"10-G":[{"text":"LET","len":2},null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,null,null,null,{"text":"KIMI","len":2},null,{"text":"FIZIKE","len":2},null,null,null,null,null,{"text":"BIOLO","len":2},null,null,null,{"text":"MATEM","len":2},null,{"text":"ANGL","len":2},null,null,null,null,null,null,null,null,{"text":"QYTE","len":2},null,null,null,null,null,null,null,null,null,null,null,{"text":"HIST","len":2},null,null,{"text":"GJEOG","len":2},null,null,null],"10-H":[null,null,null,{"text":"FIZIKE","len":2},null,null,null,{"text":"HIST","len":2},null,{"text":"MATEM","len":2},null,null,null,{"text":"GJEOG","len":2},null,{"text":"ANGL","len":2},null,null,null,{"text":"KIMI","len":2},null,null,null,{"text":"BIOLO","len":2},null,{"text":"Gjerma","len":2},null,null,null,null,null,null,null,null,null,null,{"text":"QYTE","len":2},null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,null],"11-A":[null,null,{"text":"KIMI","len":2},null,null,null,{"text":"LET","len":2},null,null,null,{"text":"ANGL","len":2},null,null,{"text":"GJEOG","len":2},null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,{"text":"HIST","len":2},null,null,null,null,null,null,null,{"text":"MATEM","len":2},null,null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,null,null,null,null,null,null,{"text":"BIOLO","len":2},null,{"text":"FILOZ","len":2},null,null],"11-B":[{"text":"LET","len":2},null,null,null,null,null,null,null,{"text":"FILOZ","len":2},null,{"text":"KIMI","len":2},null,null,{"text":"GJUHË","len":2},null,null,null,null,null,{"text":"BIOLO","len":2},null,{"text":"ANGL","len":2},null,null,null,null,null,null,{"text":"MATEM","len":2},null,null,{"text":"GJEOG","len":2},null,null,null,null,null,null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,null,null,null,null,null,{"text":"Gjerma","len":2},null,{"text":"HIST","len":2},null],"11-C":[{"text":"KIMI","len":2},null,{"text":"HIST","len":2},null,null,null,{"text":"MATEM","len":2},null,null,null,null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,{"text":"ANGL","len":2},null,null,null,{"text":"FILOZ","len":2},null,null,null,null,null,{"text":"GJEOG","len":2},null,null,null,null,null,{"text":"BIOLO","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,null,{"text":"FIZIKE","len":2},null,null,null],"11-D":[{"text":"MATEM","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,{"text":"LET","len":2},null,null,{"text":"GJEOG","len":2},null,null,null,null,null,null,null,{"text":"Gjerma","len":2},null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,{"text":"BIOLO","len":2},null,null,null,null,null,null,{"text":"ANGL","len":1},{"text":"HIST","len":2},null,null,null,null,null,null,null,null,{"text":"KIMI","len":2},null,null,null,{"text":"FILOZ","len":2},null,null],"11-E":[{"text":"MATEM","len":2},null,{"text":"LET","len":2},null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,null,null,{"text":"GJEOG","len":2},null,null,null,null,null,{"text":"BIOLO","len":2},null,{"text":"GJUHË","len":2},null,null,null,null,null,{"text":"FILOZ","len":2},null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,null,null,null,{"text":"ANGL","len":2},null,{"text":"Gjerma","len":2},null,null,null,null,null,{"text":"HIST","len":2},null,null,null,null,null,null],"11-F":[null,null,{"text":"MATEM","len":2},null,{"text":"ANGL","len":2},null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,{"text":"GJUHË","len":2},null,null,null,{"text":"BIOLO","len":2},null,{"text":"HIST","len":2},null,null,null,{"text":"GJEOG","len":2},null,null,null,null,null,{"text":"Gjerma","len":2},null,null,null,null,null,null,null,null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,null,{"text":"LET","len":2},null,{"text":"FILOZ","len":2},null,null,null,null],"11-G":[null,null,{"text":"HIST","len":2},null,{"text":"FIZIKE","len":2},null,{"text":"MATEM","len":2},null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,null,null,{"text":"BIOLO","len":2},null,{"text":"ANGL","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,{"text":"GJEOG","len":2},null,null,null,null,null,null,{"text":"FILOZ","len":2},null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,{"text":"KIMI","len":2},null,null,null,null],"12-A":[{"text":"SOCIO","len":2},null,null,null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,null,{"text":"EKON","len":2},null,{"text":"LET Z","len":2},null,null,null,null,null,{"text":"PSIKOL","len":2},null,null,null,{"text":"MATEM","len":2},null,null,null,{"text":"GJEOG","len":2},null,null,null,{"text":"HIST","len":2},null,null,{"text":"ANGL","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,null],"12-B":[null,null,null,null,{"text":"LET Z","len":2},null,null,null,null,{"text":"SOCIO","len":2},null,{"text":"GJEOG","len":2},null,null,null,{"text":"PSIKOL","len":2},null,null,null,{"text":"HIST","len":2},null,null,null,{"text":"LET","len":2},null,{"text":"MATEM","len":2},null,null,null,null,null,null,null,{"text":"ANGL","len":1},null,null,null,null,{"text":"EKON","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,null],"12-C":[{"text":"BIOLO","len":2},null,null,null,null,null,null,null,null,null,{"text":"EKON","len":2},null,null,null,null,{"text":"MATEM","len":2},null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,null,null,{"text":"ANGL","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,null],"12-D":[null,null,null,null,{"text":"BIOLO","len":2},null,{"text":"ANGL","len":1},null,null,null,null,null,{"text":"EKON","len":1},{"text":"MATEM","len":2},null,null,null,null,null,null,null,{"text":"LET","len":2},null,null,null,null,null,{"text":"GJUHË","len":2},null,null,null,null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null],"12-E":[null,null,null,null,{"text":"GJUHË","len":2},null,{"text":"BIOLO","len":2},null,null,null,{"text":"ANGL","len":2},null,null,null,null,null,null,{"text":"LET","len":2},null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,{"text":"EKON","len":1},null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,{"text":"MATEM","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"12-F":[null,null,null,null,{"text":"PSIKOL","len":2},null,null,null,null,{"text":"EKON","len":1},null,null,null,null,null,{"text":"GJEOG","len":2},null,{"text":"GJUHË","len":2},null,{"text":"LET Z","len":2},null,{"text":"HIST","len":2},null,null,null,{"text":"MATEM","len":2},null,null,null,null,null,null,null,null,null,{"text":"LET","len":2},null,null,null,null,null,null,null,null,null,null,null,null,{"text":"ANGL","len":2},null,{"text":"SOCIO","len":2},null,null,null,null,null,null],"12-G":[{"text":"EKON","len":2},null,null,null,{"text":"GJUHË","len":2},null,null,null,null,{"text":"MATEM","len":2},null,null,null,null,null,{"text":"FIZIKE","len":2},null,null,null,null,null,{"text":"LET","len":2},null,null,null,null,null,{"text":"BIOLO","len":2},null,null,null,{"text":"ANGL","len":1},null,null,null,null,null,null,null,null,null,null,{"text":"KIMI","len":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"cont":{"10-A":[false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,false,true,false,false,false,true,false,false,true,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,true,false],"10-B":[false,true,false,true,false,false,false,true,false,false,false,false,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,true,false,false,true,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false,true,false],"10-C":[false,false,false,true,false,true,false,false,false,true,false,false,false,false,false,false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false,true,false,false,false],"10-D":[false,true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,true,false,false,false,true,false,true,false,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,true,false],"10-E":[false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false],"10-F":[false,false,false,true,false,false,false,false,false,true,false,false,false,false,true,false,true,false,false,false,true,false,true,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,true,false,false],"10-G":[false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,true,false,true,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false,false,true,false,false],"10-H":[false,false,false,false,true,false,false,false,true,false,true,false,false,false,true,false,true,false,false,false,true,false,false,false,true,false,true,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false],"11-A":[false,false,false,true,false,false,false,true,false,false,false,true,false,false,true,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false,true,false],"11-B":[false,true,false,false,false,false,false,false,false,true,false,true,false,false,true,false,false,false,false,false,true,false,true,false,false,false,false,false,false,true,false,false,true,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,true,false,true],"11-C":[false,true,false,true,false,false,false,true,false,false,false,false,false,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,true,false,false],"11-D":[false,true,false,false,false,true,false,false,false,false,false,true,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,true,false,false,false,true,false],"11-E":[false,true,false,true,false,false,false,true,false,false,false,false,false,false,false,false,true,false,false,false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,false,false],"11-F":[false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,false,true,false,false,false,true,false,true,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,true,false,true,false,false,false],"11-G":[false,false,false,true,false,true,false,true,false,false,false,false,false,false,false,false,true,false,false,false,true,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,true,false,false,false],"12-A":[false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,true,false,true,false,false,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false,true,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false],"12-B":[false,false,false,false,false,true,false,false,false,false,true,false,true,false,false,false,true,false,false,false,true,false,false,false,true,false,true,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false],"12-C":[false,true,false,false,false,false,false,false,false,false,false,true,false,false,false,false,true,false,false,false,true,false,false,false,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false],"12-D":[false,false,false,false,false,true,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false],"12-E":[false,false,false,false,false,true,false,true,false,false,false,true,false,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],"12-F":[false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,true,false,true,false,true,false,true,false,false,false,true,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,true,false,true,false,false,false,false,false],"12-G":[false,true,false,false,false,true,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false]}}};
+if((window.ORARI_CILESIMET||{}).grafiku===false){document.querySelector('.page').innerHTML='<a class="back-link" href="index.html">&larr; Kthehu te zgjedhja e orarit</a><div class="empty" style="margin-top:20px">Grafiku i testimeve nuk është i disponueshëm për momentin.</div>';return;}
 var MON=['janar','shkurt','mars','prill','maj','qershor','korrik','gusht','shtator','tetor','nëntor','dhjetor'];
 var $=function(i){return document.getElementById(i);};
+var SUBT=document.querySelector('.hdr p').textContent;
 function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function hrs(h){return 'Ora '+(h.length>1?h[0]+'–'+h[h.length-1]:h[0]);}
-function sn(s){return s;}
-function day(i){var p=DATA.dates[i].d.split('-');return {n:+p[2],m:MON[+p[1]-1],ts:new Date(+p[0],+p[1]-1,+p[2]).getTime()};}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function dayObj(i){var p=DATA.dates[i].d.split('-');var w=DATA.dates[i].n.replace(/^E\s+/,'');return {n:+p[2],m:MON[+p[1]-1],ts:new Date(+p[0],+p[1]-1,+p[2]).getTime(),w:w,w3:cap(w).slice(0,3),j:DATA.dates[i].j};}
 var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
 function rel(ts){var d=Math.round((ts-today)/864e5);return d===0?'Sot':d===1?'Nesër':d>1?'Pas '+d+' ditësh':'';}
-var classes=[];DATA.tests.forEach(function(t){if(classes.indexOf(t.c)<0)classes.push(t.c);});
-classes.sort();
-var cur=get('testim_klasa');if(classes.indexOf(cur)<0)cur=classes[0];
-function drawChips(){
-  $('chips').innerHTML=classes.map(function(c){return '<button type="button" class="chip'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>';}).join('');
-  Array.prototype.forEach.call($('chips').children,function(b){b.onclick=function(){cur=b.getAttribute('data-c');set('testim_klasa',cur);drawChips();drawList();};});
+function nice(n){return n.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+/* rreshtat kompaktë */
+function itemHtml(o){
+  return '<div class="it'+(o.next?' next':'')+(o.past?' past':'')+'"><span class="d">'+o.d+'</span><span class="s">'+esc(o.s)+(o.tag?'<small>'+o.tag+'</small>':'')+'</span><span class="h">'+o.h+'</span></div>';
 }
-function drawList(){
-  var ts=DATA.tests.filter(function(t){return t.c===cur;}).sort(function(a,b){return a.d-b.d||a.h[0]-b.h[0];});
-  if(!ts.length){$('list').innerHTML='<div class="empty">Klasa '+cur+' nuk ka teste në këtë periudhë.</div>';return;}
-  var nx=-1;ts.forEach(function(t,i){if(nx<0&&day(t.d).ts>=today)nx=i;});
-  $('list').innerHTML=ts.map(function(t,i){
-    var d=day(t.d),I=DATA.dates[t.d],past=d.ts<today,r=rel(d.ts);
-    return '<div class="row'+(i===nx?' next':'')+(past?' past':'')+'"><div class="dt"><b>'+d.n+'</b><span>'+d.m.slice(0,3)+'</span></div>'
-      +'<div class="mid"><h3>'+sn(t.s)+'</h3><p>'+I.n+' &middot; '+hrs(t.h)+' &middot; Java '+I.j+'</p></div>'
-      +(r&&!past?'<div class="tag">'+r+'</div>':'')+'</div>';
-  }).join('');
+function listHtml(items){return items.map(itemHtml).join('');}
+
+/* ---- JPEG ---- */
+var shareOk=false;try{shareOk=!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}));}catch(e){}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function fit(c,t,max,size,wt){c.font=wt+' '+size+'px Outfit,Arial,sans-serif';while(c.measureText(t).width>max&&size>16){size-=1;c.font=wt+' '+size+'px Outfit,Arial,sans-serif';}}
+function makeJpg(o,cb){
+  var go=function(){
+    var W=1080,P=44,RH=88,HH=300,n=Math.max(o.rows.length,1),H=HH+n*RH+(n-1)*10+70;
+    var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+    c.fillStyle='#0c0e14';c.fillRect(0,0,W,H);
+    c.textBaseline='middle';c.textAlign='center';
+    c.fillStyle='#9b98aa';fit(c,'Gjimnazi "Said Najdeni" · Peshkopi',W-2*P,30,'600');c.fillText('Gjimnazi "Said Najdeni" · Peshkopi',W/2,52);
+    c.fillStyle='#eceaf4';c.font='800 56px Outfit,Arial,sans-serif';c.fillText('Grafiku i testimeve',W/2,116);
+    c.fillStyle='#9b98aa';c.font='500 30px Outfit,Arial,sans-serif';c.fillText(o.sub,W/2,168);
+    c.fillStyle='#f0b429';fit(c,o.big,W-2*P-40,76,'800');c.fillText(o.big,W/2,240);
+    var y=HH;
+    if(!o.rows.length){c.fillStyle='#9b98aa';c.font='600 34px Outfit,Arial,sans-serif';c.fillText('Nuk ka teste në këtë periudhë',W/2,y+RH/2);}
+    o.rows.forEach(function(r,i){
+      c.fillStyle=i%2?'#141720':'#1c1f2d';rr(c,P,y,W-2*P,RH,18);c.fill();
+      c.textAlign='left';c.fillStyle='#f0b429';c.font='800 36px Outfit,Arial,sans-serif';c.fillText(r.d,P+26,y+RH/2);
+      c.textAlign='right';c.fillStyle='#9b98aa';c.font='600 32px Outfit,Arial,sans-serif';var hw=c.measureText(r.h).width;c.fillText(r.h,W-P-26,y+RH/2);
+      c.textAlign='left';c.fillStyle='#eceaf4';fit(c,r.s,W-2*P-26-250-hw-40,40,'700');c.fillText(r.s,P+26+250,y+RH/2);
+      y+=RH+10;
+    });
+    cv.toBlob(function(b){cb(b);},'image/jpeg',0.92);
+  };
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);else go();
 }
-var curD=0;DATA.dates.forEach(function(x,i){if(day(i).ts<today)curD=Math.min(i+1,DATA.dates.length-1);});
-function drawDays(){
-  $('dsel').innerHTML=DATA.dates.map(function(x,i){var d=day(i);return '<button type="button" class="dbtn'+(i===curD?' on':'')+'" data-i="'+i+'"><b>'+d.n+'</b><small>'+x.n.replace('E ','')+'</small></button>';}).join('');
-  Array.prototype.forEach.call($('dsel').children,function(b){b.onclick=function(){curD=+b.getAttribute('data-i');drawDays();};});
-  var ts=DATA.tests.filter(function(t){return t.d===curD;}).sort(function(a,b){return a.c<b.c?-1:a.c>b.c?1:0;});
-  $('dlist').innerHTML=ts.map(function(t){return '<div class="cl"><b>'+t.c+'</b><span>'+sn(t.s)+' <small>&middot; '+hrs(t.h)+'</small></span></div>';}).join('');
+function fname(s){return 'grafiku-testimeve-'+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()+'.jpg';}
+function wire(jb,sb,getter){
+  if(shareOk)sb.hidden=false;
+  function run(share){
+    var o=getter();if(!o)return;jb.disabled=sb.disabled=true;
+    makeJpg(o,function(blob){
+      jb.disabled=sb.disabled=false;if(!blob)return;
+      var name=fname(o.file);
+      if(share){try{navigator.share({files:[new File([blob],name,{type:'image/jpeg'})],title:'Grafiku i testimeve – '+o.big}).catch(function(){});}catch(e){}return;}
+      var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u);},3000);
+    });
+  }
+  jb.onclick=function(){run(false);};sb.onclick=function(){run(true);};
 }
 
-function nice(n){return n.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
-var teachers=[];DATA.tests.forEach(function(t){(t.t||[]).forEach(function(n){if(teachers.indexOf(n)<0)teachers.push(n);});});
-function lastw(n){var w=n.split(/\s+/);return w[w.length-1]+' '+w[0];}
-teachers.sort(function(a,b){return lastw(a).localeCompare(lastw(b),'sq');});
-var curT=get('testim_mesues');if(teachers.indexOf(curT)<0)curT=teachers[0];
-function drawTeacher(){
-  $('tsel').innerHTML=teachers.map(function(n){return '<option value="'+n+'"'+(n===curT?' selected':'')+'>'+nice(n)+'</option>';}).join('');
-  $('tsel').onchange=function(){curT=this.value;set('testim_mesues',curT);drawTeacher();};
-  var ts=DATA.tests.filter(function(t){return (t.t||[]).indexOf(curT)>=0;}).sort(function(a,b){return a.d-b.d||a.h[0]-b.h[0]||(a.c<b.c?-1:1);});
-  $('tcnt').textContent=ts.length?(ts.length+(ts.length===1?' test':' teste')+' në këtë periudhë'):'';
-  if(!ts.length){$('tlist').innerHTML='<div class="empty">Ky mësues nuk ka teste në këtë periudhë.</div>';return;}
-  var nx=-1;ts.forEach(function(t,i){if(nx<0&&day(t.d).ts>=today)nx=i;});
-  $('tlist').innerHTML=ts.map(function(t,i){
-    var d=day(t.d),I=DATA.dates[t.d],past=d.ts<today,r=rel(d.ts);
-    return '<div class="row'+(i===nx?' next':'')+(past?' past':'')+'"><div class="dt"><b>'+d.n+'</b><span>'+d.m.slice(0,3)+'</span></div>'
-      +'<div class="mid"><h3>'+t.c+' &middot; '+sn(t.s)+'</h3><p>'+I.n+' &middot; '+hrs(t.h)+' &middot; Java '+I.j+'</p></div>'
-      +(r&&!past?'<div class="tag">'+r+'</div>':'')+'</div>';
-  }).join('');
+/* ---- Klasa ---- */
+var classes=[];DATA.tests.forEach(function(t){if(classes.indexOf(t.c)<0)classes.push(t.c);});classes.sort();
+var cur=get('testim_klasa');if(classes.indexOf(cur)<0)cur=classes[0];
+function classTests(){return DATA.tests.filter(function(t){return t.c===cur;}).sort(function(a,b){return a.d-b.d||a.h[0]-b.h[0];});}
+function drawPanel(){
+  var by={};classes.forEach(function(c){(by[c.split('-')[0]]=by[c.split('-')[0]]||[]).push(c);});
+  $('cpanel').innerHTML=Object.keys(by).map(function(g){return '<div class="grp">'+by[g].map(function(c){return '<button type="button" class="chip'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>';}).join('')+'</div>';}).join('');
+  Array.prototype.forEach.call($('cpanel').querySelectorAll('.chip'),function(b){b.onclick=function(){cur=b.getAttribute('data-c');set('testim_klasa',cur);$('cpanel').className='panel';drawClass();};});
 }
-if(!teachers.length)$('t3').style.display='none';
+function drawClass(){
+  var open=$('cpanel').className.indexOf('open')>=0;
+  $('cbtn').innerHTML='<span>Klasa '+cur+'</span><i>'+(open?'mbyll ▲':'ndrysho ▼')+'</i>';
+  var ts=classTests();
+  $('ccnt').textContent=ts.length?ts.length+(ts.length===1?' test':' teste'):'';
+  if(!ts.length){$('list').innerHTML='<div class="empty">Klasa '+cur+' nuk ka teste në këtë periudhë.</div>';return;}
+  var nx=-1;ts.forEach(function(t,i){if(nx<0&&dayObj(t.d).ts>=today)nx=i;});
+  $('list').innerHTML=listHtml(ts.map(function(t,i){var d=dayObj(t.d),past=d.ts<today;return {d:d.w3+' '+d.n+' '+d.m.slice(0,3),s:t.s,h:hrs(t.h),next:i===nx,past:past,tag:(i===nx?rel(d.ts):'')};}));
+}
+$('cbtn').onclick=function(){var p=$('cpanel');p.className=p.className.indexOf('open')>=0?'panel':'panel open';if(p.className.indexOf('open')>=0)drawPanel();drawClass();};
+wire($('cjpg'),$('cshr'),function(){
+  var ts=classTests();
+  return {file:'klasa '+cur,big:'Klasa '+cur,sub:SUBT,rows:ts.map(function(t){var d=dayObj(t.d);return {d:d.w3+' '+d.n+' '+d.m.slice(0,3),s:t.s,h:hrs(t.h)};})};
+});
+
+/* ---- Mësuesi ---- */
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function tkey(n){return norm(n).replace(/\s+/g,' ').trim();}
+var SRC_MBIEMER_FIRST=false; /* false = në orar emrat janë 'Emër Mbiemër'; vëre true nëse janë 'Mbiemër Emër' */
+function sortKey(n){var w=tkey(n).split(' ');if(SRC_MBIEMER_FIRST&&w.length>1)w=w.slice(1).concat(w[0]);return w.join(' ');} /* renditja sipas emrit, pastaj mbiemrit */
+function disp(n){var w=n.replace(/\s+/g,' ').trim().split(' ');if(SRC_MBIEMER_FIRST&&w.length>1)w=w.slice(1).concat(w[0]);return nice(w.join(' '));}
+var teachers=[],tseen={};
+DATA.tests.forEach(function(t){(t.t||[]).forEach(function(n){var k=tkey(n);if(k&&!tseen[k]){tseen[k]=1;teachers.push(n.replace(/\s+/g,' ').trim());}});});
+teachers.sort(function(a,b){var x=sortKey(a),y=sortKey(b);return x<y?-1:x>y?1:0;});
+var curT=teachers[0],savedT=get('testim_mesues');
+if(savedT){teachers.forEach(function(n){if(tkey(n)===tkey(savedT))curT=n;});}
+function teachTests(){var k=tkey(curT);return DATA.tests.filter(function(t){return (t.t||[]).some(function(n){return tkey(n)===k;});}).sort(function(a,b){return a.d-b.d||a.h[0]-b.h[0]||(a.c<b.c?-1:1);});}
+var tshown=[];
+function drawTPanel(){
+  var q=norm($('tq').value).split(/\s+/).filter(Boolean);
+  tshown=teachers.filter(function(n){var k=tkey(n);return q.every(function(w){return k.indexOf(w)>=0;});});
+  $('tnames').innerHTML=tshown.length?tshown.map(function(n,i){return '<button type="button" class="tn'+(n===curT?' on':'')+'" data-i="'+i+'">'+esc(disp(n))+'</button>';}).join(''):'<div class="tnone">Nuk u gjet asnjë mësues me këtë emër.</div>';
+  Array.prototype.forEach.call($('tnames').querySelectorAll('.tn'),function(b){b.onclick=function(){curT=tshown[+b.getAttribute('data-i')];set('testim_mesues',curT);$('tpanel').className='panel';drawTeacher();};});
+}
+$('tq').oninput=drawTPanel;
+$('tbtn').onclick=function(){
+  var p=$('tpanel'),open=p.className.indexOf('open')>=0;
+  if(open){p.className='panel';}
+  else{p.className='panel open';$('tq').value='';drawTPanel();try{$('tq').focus();}catch(e){}}
+  drawTeacher();
+};
+function drawTeacher(){
+  var open=$('tpanel').className.indexOf('open')>=0;
+  $('tbtn').innerHTML='<span>'+esc(disp(curT))+'</span><i>'+(open?'mbyll ▲':'kërko / ndrysho ▼')+'</i>';
+  var ts=teachTests();
+  $('tcnt').textContent=ts.length?ts.length+(ts.length===1?' test':' teste'):'';
+  if(!ts.length){$('tlist').innerHTML='<div class="empty">Ky mësues nuk ka teste në këtë periudhë.</div>';return;}
+  var nx=-1;ts.forEach(function(t,i){if(nx<0&&dayObj(t.d).ts>=today)nx=i;});
+  $('tlist').innerHTML=listHtml(ts.map(function(t,i){var d=dayObj(t.d),past=d.ts<today;return {d:d.w3+' '+d.n+' '+d.m.slice(0,3),s:t.c+' · '+t.s,h:hrs(t.h),next:i===nx,past:past,tag:(i===nx?rel(d.ts):'')};}));
+}
+wire($('tjpg'),$('tshr'),function(){
+  var ts=teachTests();
+  return {file:'mesues '+curT,big:disp(curT),sub:SUBT,rows:ts.map(function(t){var d=dayObj(t.d);return {d:d.w3+' '+d.n+' '+d.m.slice(0,3),s:t.c+' · '+t.s,h:hrs(t.h)};})};
+});
+
+/* ---- Sipas ditës ---- */
+var curD=0;DATA.dates.forEach(function(x,i){if(dayObj(i).ts<today)curD=Math.min(i+1,DATA.dates.length-1);});
+function dayTests(){return DATA.tests.filter(function(t){return t.d===curD;}).sort(function(a,b){return a.c<b.c?-1:a.c>b.c?1:0;});}
+function drawDays(){
+  $('dsel').innerHTML=DATA.dates.map(function(x,i){var d=dayObj(i);return '<button type="button" class="dbtn'+(i===curD?' on':'')+'" data-i="'+i+'"><b>'+d.n+'</b><small>'+d.w3+'</small></button>';}).join('');
+  Array.prototype.forEach.call($('dsel').children,function(b){b.onclick=function(){curD=+b.getAttribute('data-i');drawDays();};});
+  var ts=dayTests();$('dcnt').textContent=ts.length+(ts.length===1?' test':' teste');
+  $('dlist').innerHTML=listHtml(ts.map(function(t){return {d:t.c,s:t.s,h:hrs(t.h)};}));
+}
+wire($('djpg'),$('dshr'),function(){
+  var d=dayObj(curD);
+  return {file:'dita '+d.n+' '+d.m,big:cap(d.w)+' '+d.n+' '+d.m,sub:SUBT,rows:dayTests().map(function(t){return {d:t.c,s:t.s,h:hrs(t.h)};})};
+});
+
 function showTab(n){['1','2','3'].forEach(function(k){$('t'+k).className='tab'+(k===n?' on':'');$('v'+k).style.display=k===n?'':'none';});}
 $('t1').onclick=function(){showTab('1');};
 $('t2').onclick=function(){showTab('2');drawDays();};
 $('t3').onclick=function(){showTab('3');drawTeacher();};
-drawChips();drawList();
+if(!teachers.length)$('t3').style.display='none';
+$('pdfbtn').onclick=function(){
+  var b=this;b.disabled=true;
+  try{
+    var rec=new PdfCtx(4200,2970,1190.55,841.89);draw(rec,DATA.model);
+    var blob=new Blob([rec.toPdf()],{type:'application/pdf'});
+    var u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download='grafiku_testimeve.pdf';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u);},3000);
+  }catch(e){alert('PDF-ja nuk u krijua. Provo përsëri.');}
+  b.disabled=false;
+};
+drawClass();
 })();
 </script>
+<script>(function(){var b=document.querySelector(".back-link");if(b&&window.ORARI_TEMA){var t=ORARI_TEMA.button();t.style.float="right";b.parentNode.insertBefore(t,b.nextSibling);}})();</script>
 </body>
 </html>
