@@ -21,7 +21,7 @@ jobs:
       - name: Dërgo njoftimin me OneSignal
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
-          ORARI_LINK: https://mendim-mera.github.io/ORARI-MESIMOR/
+          ORARI_LINK: https://fjonamera2-lab.github.io/Orari/
         run: |
           # App ID merret nga cilesimet.js, që të jetë gjithmonë i njëjti me atë ku regjistrohen telefonat
           export ONESIGNAL_APP_ID="$(grep -o '"onesignal"[^"]*"[^"]*"' cilesimet.js | sed 's/.*: *"//; s/"$//')"
