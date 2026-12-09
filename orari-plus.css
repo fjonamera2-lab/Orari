@@ -228,3 +228,16 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
 
 /* Paneli i klasave: ankorohet djathtas që të shfaqen të 4 kolonat (A B C D) */
 #viewClass .cls-panel{left:auto!important;right:0!important;width:min(330px,calc(100vw - 24px))!important}
+
+/* ── Klasat / Mësuesit: ndërrues i madh dhe i qartë ── */
+.mode-switch{padding:4px!important;gap:4px!important;border:2px solid var(--gold-glow)!important;border-radius:16px!important}
+.mode-btn{font-size:16px!important;font-weight:800!important;padding:11px 20px!important;border-radius:12px!important;color:var(--text-dim)!important}
+.mode-btn .em{display:inline!important}
+.mode-btn.active,.mode-btn.tmode.active{background:var(--gold)!important;color:#1a1305!important;box-shadow:0 3px 10px var(--gold-glow)!important;opacity:1!important}
+:root[data-theme="light"] .mode-btn.active,:root[data-theme="light"] .mode-btn.tmode.active{color:#fff!important}
+@media(max-width:640px){
+  .header-top{flex-wrap:wrap!important;row-gap:8px!important}
+  .hdr-actions{flex:1 1 100%!important;order:5;min-width:0}
+  .mode-switch{flex:1 1 0!important;min-width:0!important}
+  .mode-btn{flex:1 1 0!important;text-align:center;font-size:17px!important;padding:12px 6px!important}
+}
