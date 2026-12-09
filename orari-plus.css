@@ -225,3 +225,6 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
 #viewClass .selector-label{flex:0 0 auto!important;margin:0!important;max-width:none!important;white-space:nowrap;line-height:1.15}
 #viewClass .selector-label::after{content:'Zgjidh klasën'!important;display:block;font-size:12px!important;letter-spacing:.2px!important}
 #viewClass .sel-wrap{flex:1 1 0!important}
+
+/* Paneli i klasave: ankorohet djathtas që të shfaqen të 4 kolonat (A B C D) */
+#viewClass .cls-panel{left:auto!important;right:0!important;width:min(330px,calc(100vw - 24px))!important}
