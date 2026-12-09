@@ -258,3 +258,19 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   .back-link{margin-bottom:8px!important}
   .header{margin-bottom:6px!important}
 }
+
+/* ── Telefon: orët dyshe dhe rreshtat më të ngushtë (për të hequr lëvizjen lart-poshtë) ── */
+@media(max-width:640px){
+  .slot-row.dbl{min-height:62px!important}
+  .slot-row{min-height:36px!important}
+  .slot-cell{padding:4px 12px!important;margin:0!important;gap:1px!important}
+  .slot-cell.empty{padding:2px 12px!important}
+  .slot-time.two .sp{padding:2px!important}
+  .slot-time{padding:2px 4px!important}
+  .slot-nr{font-size:17px!important}
+  .slot-t{margin-top:0!important;line-height:1.1!important}
+  .slot-subj{line-height:1.1!important}
+  .slot-info{line-height:1.1!important}
+  .slot-cell{padding:3px 12px!important}
+  .slot-row.dbl{min-height:56px!important}
+}
