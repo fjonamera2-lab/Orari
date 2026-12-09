@@ -219,3 +219,9 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   footer{margin:6px 0 2px!important;padding:0!important}
   .upd{margin:0 0 4px!important}
 }
+
+/* Zgjedhësi i klasës në një rresht: "ZGJIDH KLASËN" + klasa */
+#viewClass .selector-card{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important}
+#viewClass .selector-label{flex:0 0 auto!important;margin:0!important;max-width:none!important;white-space:nowrap;line-height:1.15}
+#viewClass .selector-label::after{content:'Zgjidh klasën'!important;display:block;font-size:12px!important;letter-spacing:.2px!important}
+#viewClass .sel-wrap{flex:1 1 0!important}
