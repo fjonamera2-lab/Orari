@@ -298,3 +298,30 @@
   setInterval(tick,20000);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')tick();});
 })();
+
+/* ── Përshtatje me ekranin: nëse faqja nuk hyn në ekranin e telefonit, e ngushton hap pas hapi (nivelet fit-1…fit-4 në CSS) ── */
+(function(){
+  'use strict';
+  var MAXL=5,t=null,lastW=0,lastH=0,root=document.documentElement;
+  function mobile(){return window.innerWidth<=640;}
+  function fits(){return root.scrollHeight<=window.innerHeight+1;}
+  function fit(){
+    for(var i=0;i<=MAXL;i++)root.classList.remove('fit-'+i);
+    if(!mobile())return;
+    for(var l=0;l<=MAXL;l++){
+      if(l>0)root.classList.add('fit-'+l);
+      if(fits())break;
+    }
+  }
+  function later(){clearTimeout(t);t=setTimeout(fit,120);}
+  window.addEventListener('load',function(){lastW=window.innerWidth;lastH=window.innerHeight;fit();setTimeout(fit,600);});
+  /* resize: injoro ndryshimet e vogla të lartësisë (shiriti i shfletuesit që fshihet/shfaqet) */
+  window.addEventListener('resize',function(){
+    var w=window.innerWidth,h=window.innerHeight;
+    if(w!==lastW||Math.abs(h-lastH)>150){lastW=w;lastH=h;later();}
+  });
+  window.addEventListener('orientationchange',function(){setTimeout(function(){lastW=window.innerWidth;lastH=window.innerHeight;fit();},300);});
+  /* kur ndryshon klasa, dita ose mësuesi */
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});
+  document.addEventListener('click',later,true);
+})();
