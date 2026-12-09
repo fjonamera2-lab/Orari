@@ -277,6 +277,7 @@
         Promise.resolve(window.downloadSchedule(type,'jpg')).catch(function(){}).then(function(){window.__ndaj=null;b.disabled=false;});
       });
       var j=box.querySelector('button');j?j.insertAdjacentElement('afterend',b):box.appendChild(b);
+      if(j)j.style.display='none';   /* ku ka "Ndaj", JPEG nuk nevojitet */
     });
   }
   mountCards();mountPins();mountShare();
