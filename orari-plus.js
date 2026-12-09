@@ -256,7 +256,30 @@
   }
 
   /* ── 8. Nisja: orari im / klasa e fundit, dita e sotme, pamja e fundit ── */
-  mountCards();mountPins();
+  /* Butoni "Ndaj": dërgon JPEG-un e orarit përmes menusë së ndarjes së telefonit (WhatsApp, Viber...) */
+  function mountShare(){
+    var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}));}catch(e){}
+    if(!ok||typeof window.downloadSchedule!=='function')return;
+    var orig=window.saveFile;
+    window.saveFile=function(blob,name){
+      var f=window.__ndaj;
+      if(f&&/\.jpg$/i.test(name)){window.__ndaj=null;f(blob,name);return;}
+      return orig.apply(this,arguments);
+    };
+    $$('.sch-header').forEach(function(h,i){
+      var type=i===0?'class':'teacher',box=h.querySelector('.dl-actions');if(!box||box.querySelector('.ndaj-btn'))return;
+      var b=el('button','ndaj-btn');b.type='button';b.innerHTML='&#128228; Ndaj';
+      b.addEventListener('click',function(){
+        b.disabled=true;
+        window.__ndaj=function(blob,name){
+          try{navigator.share({files:[new File([blob],name,{type:'image/jpeg'})],title:'Orari '+currentKey(type)}).catch(function(){});}catch(e){}
+        };
+        Promise.resolve(window.downloadSchedule(type,'jpg')).catch(function(){}).then(function(){window.__ndaj=null;b.disabled=false;});
+      });
+      var j=box.querySelector('button');j?j.insertAdjacentElement('afterend',b):box.appendChild(b);
+    });
+  }
+  mountCards();mountPins();mountShare();
   (function init(){
     var my=myPref(),cls=lsg('orari_klasa_'+PAGE);
     if(my&&my.type==='class'&&CLASS_DATA[my.key])cls=my.key;
