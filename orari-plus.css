@@ -193,3 +193,29 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
 .nowcard-wrap .nc-info{font-size:13px}
 .nowcard-wrap .nc-bar{margin:8px 0 0}
 .nowcard-wrap .nc-next{margin-top:7px;padding-top:6px;font-size:13px}
+
+/* ── Telefon: faqe më e shkurtër (më pak lëvizje lart-poshtë) ── */
+@media(max-width:640px){
+  .page{padding:6px 10px 14px!important}
+  .back-link{margin-bottom:6px!important;padding:6px 12px!important;font-size:13px!important}
+  .header{margin-bottom:6px!important}
+  #viewClass .selector-card{padding:7px 10px 8px!important;margin-bottom:6px!important}
+  #viewClass .selector-label{margin:0 0 3px!important}
+  #viewClass .selector-label::after{font-size:11px!important}
+  #viewClass .cls-btn{font-size:18px!important;padding:8px 44px 8px 14px!important}
+  .nowcard-wrap{margin-bottom:6px!important}
+  .nowcard-wrap .nc-top{margin-bottom:3px!important}
+  .nowcard-wrap .nc-bar{margin:6px 0 0!important;height:4px!important}
+  .nowcard-wrap .nc-next{margin-top:5px!important;padding-top:5px!important}
+  .sch-header{margin-bottom:6px!important}
+  .pin-btn,.dl-actions button{min-height:34px!important;padding-top:5px!important;padding-bottom:5px!important}
+  .day-nav{padding:0 0 6px!important;margin-bottom:2px!important}
+  .day-nav-btn{padding:7px 4px!important}
+  .day-sum{padding:7px 12px!important}
+  .slot-row{min-height:34px!important}
+  .slot-row.dbl{min-height:74px!important}
+  .slot-cell{padding:5px 12px!important}
+  .day-section-card{margin-bottom:6px!important}
+  footer{margin:6px 0 2px!important;padding:0!important}
+  .upd{margin:0 0 4px!important}
+}
