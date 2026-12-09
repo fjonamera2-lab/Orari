@@ -277,7 +277,7 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
 
 /* ── Përshtatje automatike me ekranin (niveli vendoset nga orari-plus.js vetëm kur faqja nuk hyn në ekran) ── */
 @media(max-width:640px){
-  html.fit-1 footer,html.fit-1 .upd{display:none!important}
+  html.fit-1 footer{display:none!important}
   html.fit-2 .nowcard-wrap .nc-bar{display:none!important}
   html.fit-2 .day-nav-btn{padding:5px 4px!important}
   html.fit-2 .sch-header{margin-bottom:4px!important}
@@ -297,4 +297,14 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   html.fit-5 .pin-btn,html.fit-5 .dl-actions button{min-height:30px!important}
   html.fit-5 .slot-cell{padding:1px 10px!important}
   html.fit-5 .slot-row.dbl{min-height:46px!important}
+}
+
+/* Trupi nuk duhet të jetë më i lartë se ekrani i dukshëm: 100vh në Android përfshin shiritin e adresës dhe krijon lëvizje e hapësirë bosh */
+@supports (height:100svh){body{min-height:100svh!important}}
+@supports not (height:100svh){body{min-height:0!important}}
+@media(max-width:640px){
+  html.fit-3 .upd{margin:2px 0 0!important;font-size:11px!important;line-height:1.2!important}
+  html.fit-4 .page,html.fit-5 .page{padding-bottom:2px!important}
+  html.fit-5 .nowcard-wrap{margin-bottom:4px!important}
+  html.fit-5 .header,html.fit-5 .day-nav{margin-bottom:2px!important}
 }

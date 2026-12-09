@@ -304,7 +304,11 @@
   'use strict';
   var MAXL=5,t=null,lastW=0,lastH=0,root=document.documentElement;
   function mobile(){return window.innerWidth<=640;}
-  function fits(){return root.scrollHeight<=window.innerHeight+1;}
+  /* lartësia e dukshme kur shiriti i adresës është i shfaqur (svh), që të mos lëvizë as kur ai shfaqet */
+  var probe=document.createElement('div');probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none';
+  try{if(window.CSS&&CSS.supports&&CSS.supports('height','100svh'))probe.style.height='100svh';}catch(e){}
+  document.documentElement.appendChild(probe);
+  function fits(){var H=probe.offsetHeight||window.innerHeight;return document.body.scrollHeight<=H+1;}
   function fit(){
     for(var i=0;i<=MAXL;i++)root.classList.remove('fit-'+i);
     if(!mobile())return;
