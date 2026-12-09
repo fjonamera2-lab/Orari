@@ -31,5 +31,5 @@ window.ORARI_CILESIMET = {
     {"nga": "2027-06-19", "deri": "2027-08-31", "titulli": "Pushimet verore"}
   ],
   "njoftime": [],
-  "onesignal": "b8419706-f4ab-42a9-94db-bfc70d70442b"
+  "onesignal": "6aebe0c8-3b54-4bc5-a6f9-a1860ce3c584"
 };
