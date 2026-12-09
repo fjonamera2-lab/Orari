@@ -109,6 +109,17 @@
       });
     }
 
+    /* tabela: rreshti i orës 6/7 fshihet nëse është bosh në të gjitha ditët */
+    if(tbl){
+      var trs=$$('tbody tr',tbl);
+      trs.forEach(function(tr,ri){
+        var ptd=tr.querySelector('.ora-nr'),pn=ptd?parseInt(ptd.textContent,10):0;
+        if(!(pn>=6))return;
+        var used=$$('td[data-day]',tbl).some(function(td){var r0=+td.dataset.r,sp=+td.dataset.span||1;return /cat-/.test(td.className)&&ri>=r0&&ri<r0+sp;});
+        tr.style.display=used?'':'none';
+      });
+    }
+
     if(!mob)return;
     /* butonat e ditëve: sot */
     $$('.day-nav-btn',mob).forEach(function(b){if(+b.dataset.day===dow){b.classList.add('is-today');b.setAttribute('aria-current','date');}});
@@ -125,6 +136,8 @@
       rows.forEach(function(r,i){
         if(r.dataset.has==='1')return;
         var mid=i>firstI&&i<lastI&&firstI>=0;r.classList.add(mid?'is-free':'is-off');
+        /* ora 6 ose 7 bosh (pa mësim) nuk shfaqet fare */
+        if(!mid&&parseInt(r.dataset.p1,10)>=6){r.classList.add('is-hide');r.style.display='none';}
         var s=$('.slot-subj',r);if(s){s.removeAttribute('style');s.textContent=firstI<0?'Pa mësim':(mid?'Orë e lirë':'Pa mësim');}
       });
       /* pushimi i madh si vijë e hollë */
