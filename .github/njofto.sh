@@ -33,7 +33,7 @@ if [ -n "${DRY_RUN:-}" ]; then echo "DRY_RUN payload:"; mk "Total Subscriptions"
 
 : "${ONESIGNAL_API_KEY:?Mungon sekreti ONESIGNAL_API_KEY}"
 # Emri i segmentit varet nga aplikacioni OneSignal: provohet njëri, pastaj tjetri
-for SEG in "Total Subscriptions" "Subscribed Users"; do
+for SEG in "Total Users" "Subscribed Users"; do
   if RESP="$(mk "$SEG" | curl -sS -X POST "https://api.onesignal.com/notifications?c=push" \
       -H "Authorization: Key $ONESIGNAL_API_KEY" -H "Content-Type: application/json; charset=utf-8" \
       -d @- -w '\n%{http_code}')"; then
