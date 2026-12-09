@@ -4,7 +4,7 @@
 set -euo pipefail
 BEFORE="${1:-}"; AFTER="${2:-HEAD}"
 APP_ID="${ONESIGNAL_APP_ID:?}"
-LINK="${ORARI_LINK:-https://mendim-mera.github.io/ORARI-MESIMOR/}"
+LINK="${ORARI_LINK:-https://fjonamera2-lab.github.io/Orari/}"
 
 if [ -z "$BEFORE" ] || [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
   echo "Nuk ka commit të mëparshëm për krahasim, nuk dërgoj njoftim."; exit 0
