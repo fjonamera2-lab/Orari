@@ -174,3 +174,22 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
 .sh.wk{background:var(--teal-dim);border-color:var(--teal-glow)}.sh.wk .sh-ic{border-color:var(--teal-glow)}
 .sh.info{background:var(--surface);border-color:var(--border)}
 .mine-slim .mine-hd{margin-bottom:0}
+
+/* ── Orari i klasës: zgjedhësi i dukshëm, pa emër të dyfishtë, karta "Tani" më kompakte ── */
+#viewClass .selector-card{flex-wrap:wrap;border:2px solid var(--gold);background:var(--gold-dim);padding:10px 12px;box-shadow:0 4px 18px var(--gold-glow)}
+#viewClass .selector-label{display:block;flex:0 0 100%;font-size:0;margin:0 0 2px;line-height:1}
+#viewClass .selector-label::after{content:'Zgjidh klasën';font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+#viewClass .sel-wrap{flex:1 1 100%;max-width:none;min-width:0}
+#viewClass .cls-btn{font-size:20px;font-weight:800;padding:13px 46px 13px 16px;border:2px solid var(--gold);background:var(--surface);color:var(--text)}
+#viewClass .sel-wrap::after{color:var(--gold);font-size:24px;right:14px}
+#viewClass .sch-identity>:not(.pin-btn){display:none}
+#viewClass .sch-identity{gap:0}
+#viewClass .sch-header{justify-content:flex-start}
+.nowcard-wrap{margin-bottom:8px}
+.nowcard-wrap .nc{padding:9px 12px 8px 16px;border-radius:14px}
+.nowcard-wrap .nc-top{margin-bottom:5px}
+.nowcard-wrap .nc-ic{flex-basis:34px;height:34px;font-size:18px;border-radius:10px}
+.nowcard-wrap .nc-subj{font-size:17px}
+.nowcard-wrap .nc-info{font-size:13px}
+.nowcard-wrap .nc-bar{margin:8px 0 0}
+.nowcard-wrap .nc-next{margin-top:7px;padding-top:6px;font-size:13px}
