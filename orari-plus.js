@@ -74,7 +74,9 @@
         else{lss(MY,JSON.stringify({page:PAGE,type:type,key:k}));saveSnap(type,k);toast('✓ Tani ky është orari yt kryesor');}
         syncPins();
       });
-      id.appendChild(b);
+      var dl=h.querySelector('.dl-actions');
+      if(type==='teacher'&&dl)dl.insertBefore(b,dl.firstChild);   /* te mësuesit: ylli bashkë me butonat, jo mbi emrin e gjatë */
+      else id.appendChild(b);
     });
     syncPins();
   }
@@ -276,7 +278,7 @@
         };
         Promise.resolve(window.downloadSchedule(type,'jpg')).catch(function(){}).then(function(){window.__ndaj=null;b.disabled=false;});
       });
-      var j=box.querySelector('button');j?j.insertAdjacentElement('afterend',b):box.appendChild(b);
+      var j=box.querySelector('button:not(.pin-btn):not(.ndaj-btn)');j?j.insertAdjacentElement('afterend',b):box.appendChild(b);
       if(j)j.style.display='none';   /* ku ka "Ndaj", JPEG nuk nevojitet */
     });
   }

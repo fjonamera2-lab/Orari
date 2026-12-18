@@ -308,3 +308,10 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   html.fit-5 .nowcard-wrap{margin-bottom:4px!important}
   html.fit-5 .header,html.fit-5 .day-nav{margin-bottom:2px!important}
 }
+
+/* Mësuesit me emër të gjatë: emri në rreshtin e vet, poshtë tij ylli + butonat */
+@media(max-width:640px){
+  #viewTeacher .sch-header{flex-wrap:wrap!important;row-gap:8px}
+  #viewTeacher .sch-identity{flex:1 1 100%!important}
+  #viewTeacher .dl-actions{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}
+}
