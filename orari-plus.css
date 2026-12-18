@@ -309,12 +309,26 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   html.fit-5 .header,html.fit-5 .day-nav{margin-bottom:2px!important}
 }
 
-/* Mësuesit: emri dhe butonat në një rresht; nëse emri është i gjatë, butonat dalin sipër dhe emri mbetet poshtë tyre */
+/* Faqja e mësuesit në telefon: emri sipër (një rresht), poshtë yll + Ndaj + çelës; kompakt që të hyjë në një ekran */
 @media(max-width:640px){
-  #viewTeacher .sch-header{flex-wrap:wrap-reverse!important;align-items:center!important;row-gap:8px!important;column-gap:8px}
-  #viewTeacher .sch-identity{display:contents!important}
-  #viewTeacher .sch-badge{order:1}
-  #viewTeacher .sch-identity>div:last-of-type{order:2;flex:1 1 auto;min-width:0;max-width:100%}
-  #viewTeacher .dl-actions{order:3;flex:0 0 auto!important;margin-left:auto;flex-wrap:nowrap!important}
-  #viewTeacher .sch-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #viewTeacher .sch-header{flex-wrap:wrap!important;row-gap:6px!important;margin-bottom:6px!important}
+  #viewTeacher .sch-identity{flex:1 1 100%!important;gap:10px!important;min-width:0}
+  #viewTeacher .sch-badge{width:38px!important;height:38px!important;font-size:15px!important;flex:0 0 38px}
+  #viewTeacher .sch-identity>div:last-of-type{min-width:0;flex:1}
+  #viewTeacher .sch-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px!important}
+  #viewTeacher .sch-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;margin-top:1px!important}
+  #viewTeacher .dl-actions{flex:1 1 100%!important;justify-content:flex-start;flex-wrap:nowrap!important}
+  #statsBar{gap:6px!important;margin:6px 0 4px!important}
+  #statsBar .stat-pill{padding:5px 8px!important;flex-direction:row!important;gap:6px;align-items:baseline;justify-content:center}
+  #statsBar .stat-val{font-size:18px!important;line-height:1}
+  #statsBar .stat-lbl{font-size:11px!important;line-height:1.1}
+  html.fit-2 #viewTeacher .sch-sub{display:none!important}
+  html.fit-3 #statsBar{display:none!important}
+  html.fit-5 #viewTeacher .selector-card{padding:4px 8px!important;margin-bottom:4px!important}
+  /* shkalla e fundit: emri dhe butonat në një rresht (emri shkurtohet me ...) */
+  html.fit-5 #viewTeacher .sch-header{flex-wrap:nowrap!important}
+  html.fit-5 #viewTeacher .sch-identity{flex:1 1 0!important}
+  html.fit-5 #viewTeacher .dl-actions{flex:0 0 auto!important}
+  html.fit-5 #viewTeacher .sch-badge{display:none!important}
+  html.fit-5 #teacherSearch{padding-top:7px!important;padding-bottom:7px!important}
 }
