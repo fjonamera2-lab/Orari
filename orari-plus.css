@@ -309,9 +309,12 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   html.fit-5 .header,html.fit-5 .day-nav{margin-bottom:2px!important}
 }
 
-/* Mësuesit me emër të gjatë: emri në rreshtin e vet, poshtë tij ylli + butonat */
+/* Mësuesit: emri dhe butonat në një rresht; nëse emri është i gjatë, butonat dalin sipër dhe emri mbetet poshtë tyre */
 @media(max-width:640px){
-  #viewTeacher .sch-header{flex-wrap:wrap!important;row-gap:8px}
-  #viewTeacher .sch-identity{flex:1 1 100%!important}
-  #viewTeacher .dl-actions{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}
+  #viewTeacher .sch-header{flex-wrap:wrap-reverse!important;align-items:center!important;row-gap:8px!important;column-gap:8px}
+  #viewTeacher .sch-identity{display:contents!important}
+  #viewTeacher .sch-badge{order:1}
+  #viewTeacher .sch-identity>div:last-of-type{order:2;flex:1 1 auto;min-width:0;max-width:100%}
+  #viewTeacher .dl-actions{order:3;flex:0 0 auto!important;margin-left:auto;flex-wrap:nowrap!important}
+  #viewTeacher .sch-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
