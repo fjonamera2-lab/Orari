@@ -9,7 +9,7 @@
 window.ORARI_CILESIMET = {
   "viti": "2026–2027",
   "mbyllur": false,
-  "grafiku": true,
+  "grafiku": false,
   "titulli": "",
   "mesazhi": "",
   "festa": {
