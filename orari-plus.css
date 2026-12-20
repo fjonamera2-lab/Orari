@@ -332,3 +332,53 @@ td.ora-td.now-row{box-shadow:inset 4px 0 0 var(--gold)}
   html.fit-5 #viewTeacher .sch-badge{display:none!important}
   html.fit-5 #teacherSearch{padding-top:7px!important;padding-bottom:7px!important}
 }
+
+/* ── Orari (tabela / ditët) si pllakë më vete, e ndarë nga pjesa tjetër e faqes ──
+   Ngjyrat e brendshme (--surface…) ndryshohen vetëm brenda orarit, kështu që
+   gjithçka tjetër (titulli, zgjedhësi, butonat) mbetet siç ishte. */
+.tbl-wrap,.mobile-days{
+  --surface:#1c2347;--surface2:#262f5c;--surface3:#303b72;
+  --border:rgba(160,180,255,.22);--border2:rgba(160,180,255,.12);
+  --text-faint:#a4aad0;
+  --sep:rgba(170,185,255,.30);
+  position:relative;
+  margin-top:22px;
+  background:linear-gradient(180deg,#232b57 0%,#171d3d 100%);
+  border:1px solid rgba(160,180,255,.30);
+  border-top:4px solid var(--gold);
+  border-radius:20px;
+  box-shadow:0 0 0 6px rgba(160,180,255,.05),0 22px 50px rgba(0,0,0,.55),0 0 60px rgba(120,140,255,.10);
+}
+.tbl-wrap{padding:8px;overflow-x:auto}
+.tbl-wrap table{border-radius:12px;overflow:hidden}
+.tbl-wrap td{border-bottom-color:var(--sep)!important;border-right-color:var(--sep)!important}
+.tbl-wrap thead th{background:#2d377a;color:#c9cfee}
+.tbl-wrap thead th:first-child{border-top-left-radius:12px}
+.tbl-wrap thead th:last-child{border-top-right-radius:12px}
+.tbl-wrap .ora-td{border-right-color:var(--sep)!important}
+.mobile-days{padding:12px 10px 2px}
+.mobile-days .day-nav{margin-bottom:10px}
+.mobile-days .day-section-card{border-color:var(--sep)}
+.mobile-days .slot-row{border-bottom-color:var(--sep)!important}
+.mobile-days .slot-time.two .sp+.sp{border-top-color:var(--sep)}
+.mobile-days .day-nav-btn.active{background:var(--gold);border-color:var(--gold);color:#1a1305}
+.mobile-days .day-nav-btn.is-today::after{background:var(--gold)}
+.mobile-days .day-nav-btn.active.is-today::after{background:#1a1305}
+
+:root[data-theme="light"] .tbl-wrap,:root[data-theme="light"] .mobile-days{
+  --surface:#ffffff;--surface2:#e4ebfb;--surface3:#d3ddf6;
+  --border:rgba(40,60,140,.28);--border2:rgba(40,60,140,.16);
+  --text-faint:#4d5580;
+  --sep:rgba(40,60,140,.30);
+  background:linear-gradient(180deg,#dfe7fb 0%,#cfdaf5 100%);
+  border-color:rgba(40,60,140,.35);
+  border-top-color:var(--gold);
+  box-shadow:0 0 0 6px rgba(40,60,140,.06),0 18px 40px rgba(40,60,140,.22);
+}
+:root[data-theme="light"] .tbl-wrap thead th{background:#c4d2f3;color:#1f2a5c}
+:root[data-theme="light"] .mobile-days .day-nav-btn.active{color:#fff}
+:root[data-theme="light"] .mobile-days .day-nav-btn.active.is-today::after{background:#fff}
+
+@media(max-width:640px){
+  .mobile-days{margin-top:16px;border-radius:18px}
+}
